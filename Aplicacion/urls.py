@@ -6,7 +6,7 @@ app_name = 'Aplicacion'
 
 urlpatterns = [
     path('', views.index, name='index'),
-    path('login/', auth_views.LoginView.as_view(template_name='registration/login.html'), name='login'),
+    path('login/', views.CustomLoginView.as_view(template_name='registration/login.html'), name='login'),
     path('register/', views.register, name='register'),
     path('logout/', views.custom_logout, name='logout'),
 

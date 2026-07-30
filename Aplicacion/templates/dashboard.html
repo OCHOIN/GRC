@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block contenido %}
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex justify-content-between align-items-center mb-4" id="tour-dashboard-header">
     <div>
         <h2 class="font-weight-bold text-dark mb-0"><i class="fa fa-dashboard text-primary"></i> Dashboard GRC & Analytics</h2>
         <p class="text-muted small mb-0">Visión general del estado de cumplimiento, auditorías, hallazgos y matriz de riesgos</p>
@@ -15,7 +15,7 @@
 </div>
 
 <!-- KPIs Cards -->
-<div class="row">
+<div class="row" id="tour-kpis">
     <div class="col-xl-3 col-md-6 mb-4">
         <div class="card border-left-primary shadow h-100 py-2 border-0 bg-white rounded-lg">
             <div class="card-body">
@@ -93,7 +93,7 @@
 <!-- Heatmap and Charts -->
 <div class="row mt-2">
     <!-- Mapa de Calor de Riesgos -->
-    <div class="col-lg-7 mb-4">
+    <div class="col-lg-7 mb-4" id="tour-heatmap">
         <div class="card shadow border-0 rounded-lg">
             <div class="card-header bg-dark text-white font-weight-bold d-flex justify-content-between align-items-center">
                 <span><i class="fa fa-th"></i> Mapa de Calor de Riesgos (Impacto vs Probabilidad)</span>
@@ -151,7 +151,7 @@
     </div>
 
     <!-- Gráfico Estado de Planes de Acción -->
-    <div class="col-lg-5 mb-4">
+    <div class="col-lg-5 mb-4" id="tour-charts">
         <div class="card shadow border-0 rounded-lg h-100">
             <div class="card-header bg-dark text-white font-weight-bold">
                 <i class="fa fa-pie-chart"></i> Estado de Planes de Acción
@@ -278,4 +278,67 @@ $(document).ready(function() {
     });
 });
 </script>
+
+{% if show_tour_prompt %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    Swal.fire({
+        title: '¿QUIERES INICIAR UN RECORRIDO POR LA APLICACIÓN?',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#17a2b8',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: '<i class="fa fa-check"></i> Sí',
+        cancelButtonText: 'No'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            const driverObj = driver.js.driver({
+                showProgress: true,
+                nextBtnText: 'Siguiente →',
+                prevBtnText: '← Anterior',
+                doneBtnText: 'Finalizar',
+                steps: [
+                    {
+                        element: '#tour-dashboard-header',
+                        popover: {
+                            title: 'Panel Principal',
+                            description: 'Bienvenido al Dashboard de GRC. Aquí puedes monitorear el estado general del sistema de cumplimiento normativo, incluyendo auditorías, hallazgos y planes de acción.'
+                        }
+                    },
+                    {
+                        element: '#tour-kpis',
+                        popover: {
+                            title: 'Indicadores Clave',
+                            description: 'Estas tarjetas muestran las métricas principales del sistema: total de auditorías, hallazgos registrados, planes de acción completados y el porcentaje de cumplimiento global.'
+                        }
+                    },
+                    {
+                        element: '#tour-heatmap',
+                        popover: {
+                            title: 'Matriz de Riesgos',
+                            description: 'La matriz de calor 5x5 muestra la distribución de hallazgos según su nivel de riesgo, combinando impacto y probabilidad para priorizar las acciones correctivas.'
+                        }
+                    },
+                    {
+                        element: '#tour-charts',
+                        popover: {
+                            title: 'Gráficos Analíticos',
+                            description: 'Los gráficos interactivos te permiten visualizar el estado de los planes de acción, las auditorías por estado y los hallazgos por nivel de riesgo.'
+                        }
+                    },
+                    {
+                        element: '.main-menu',
+                        popover: {
+                            title: 'Navegación Principal',
+                            description: 'Usa este menú para acceder rápidamente a todas las secciones: Auditorías, Normativas, Hallazgos, Planes de Acción, Evidencias y más.'
+                        }
+                    }
+                ]
+            });
+            driverObj.drive();
+        }
+    });
+});
+</script>
+{% endif %}
 {% endblock %}

@@ -81,7 +81,7 @@ DATABASES = {
 
 # Forzar el esquema PostgreSQL utilizado por Django
 DATABASES["default"].setdefault("OPTIONS", {})
-DATABASES["default"]["OPTIONS"]["options"] = "-c search_path=public"
+DATABASES["default"]["OPTIONS"]["options"] = "-c search_path=public"    
 
 AUTH_PASSWORD_VALIDATORS = [
     {

@@ -13,6 +13,7 @@ from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import ListView
 from django.contrib.auth import logout
+from django.contrib.auth.views import LoginView
 from django.contrib.auth.models import User, Group
 from django.contrib import messages
 from django.http import JsonResponse, HttpResponse
@@ -167,6 +168,13 @@ def register(request):
 
     return render(request, 'registration/register.html')
 
+# ─── Custom Login ─────────────────────────────────────────
+class CustomLoginView(LoginView):
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        self.request.session['show_tour_prompt'] = True
+        return response
+
 # ─── Dashboard ────────────────────────────────────────────
 @login_required
 def dashboard(request):
@@ -199,6 +207,8 @@ def dashboard(request):
             row.append(count)
         heatmap_data.append(row)
 
+    show_tour = request.session.pop('show_tour_prompt', False)
+
     ctx = {
         'total_auditorias': total_auditorias,
         'total_hallazgos': total_hallazgos,
@@ -211,6 +221,7 @@ def dashboard(request):
         'hallazgos_por_riesgo': hallazgos_por_riesgo,
         'auditorias_por_estado': auditorias_por_estado,
         'heatmap_data': json.dumps(heatmap_data),
+        'show_tour_prompt': show_tour,
     }
     return render(request, 'dashboard.html', ctx)
 
