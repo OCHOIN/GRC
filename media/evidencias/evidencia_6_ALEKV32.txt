@@ -1,0 +1,4 @@
+Evidencia digital oficial GRC Nro 6
+Hallazgo: HAL-AUD-2025-006-06
+Plan: PA-HAL-AUD-2025-006-06
+Fecha: 2026-07-29

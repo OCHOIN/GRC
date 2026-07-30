@@ -1,5 +1,11 @@
-import json, csv, io, base64
+import json
+import csv
+import io
+import base64
+import os
+import resend
 import qrcode
+
 from datetime import datetime, date
 from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse_lazy, reverse
@@ -10,6 +16,11 @@ from django.contrib.auth import logout
 from django.contrib.auth.models import User, Group
 from django.contrib import messages
 from django.http import JsonResponse, HttpResponse
+from django.db.models import Count, Q, Avg
+from django.conf import settings
+
+from .models import Normativa, Auditor, Auditoria, Hallazgo, PlanAccion, Evidencia
+
 
 # Admin access helper
 def admin_required(view_func):
@@ -81,19 +92,37 @@ def index(request):
     return render(request, 'index.html')
 
 def enviar_notificacion(asunto, mensaje, destinatarios):
-    destinatarios = [d for d in destinatarios if d]
+    destinatarios = [correo for correo in destinatarios if correo]
+
     if not destinatarios:
-        return
+        return False
+
+    resend_api_key = getattr(settings, "RESEND_API_KEY", None)
+    remitente = getattr(
+        settings,
+        "RESEND_FROM_EMAIL",
+        "Sistema GRC <onboarding@resend.dev>"
+    )
+
+    if not resend_api_key:
+        print("Error Resend: no se ha configurado RESEND_API_KEY")
+        return False
+
     try:
-        send_mail(
-            asunto,
-            mensaje,
-            getattr(settings, 'EMAIL_HOST_USER', 'noreply@grc.com'),
-            destinatarios,
-            fail_silently=True,
-        )
-    except Exception as e:
-        print(f"Error SMTP: {e}")
+        resend.api_key = resend_api_key
+
+        resend.Emails.send({
+            "from": remitente,
+            "to": destinatarios,
+            "subject": asunto,
+            "text": mensaje,
+        })
+
+        return True
+
+    except Exception as error:
+        print(f"Error Resend: {error}")
+        return False
 
 # ─── Registro de Usuarios ─────────────────────────────────
 def register(request):
@@ -767,29 +796,49 @@ def exportar_excel(request, tipo):
 @login_required
 def reenviar_reporte(request, tipo):
     nombres_tipos = {
-        'planes': 'Planes de Acción y Cumplimiento',
-        'auditorias': 'Auditorías Consolidadas',
-        'hallazgos': 'Hallazgos y Riesgos'
+        "planes": "Planes de Acción y Cumplimiento",
+        "auditorias": "Auditorías Consolidadas",
+        "hallazgos": "Hallazgos y Riesgos",
     }
+
     tipo_display = nombres_tipos.get(tipo, tipo.capitalize())
 
-    if request.method == 'POST':
-        email = request.POST.get('email', '').strip()
-        asunto = request.POST.get('asunto', '').strip()
-        mensaje = request.POST.get('mensaje', '').strip()
+    if request.method == "POST":
+        email = request.POST.get("email", "").strip()
+        asunto = request.POST.get("asunto", "").strip()
+        mensaje = request.POST.get("mensaje", "").strip()
 
         if not email:
-            messages.error(request, 'Debe proporcionar una dirección de correo electrónico válida.')
-            return render(request, 'reportes/reenviar.html', {
-                'tipo': tipo,
-                'tipo_display': tipo_display,
-                'default_mensaje': mensaje,
-                'email': email,
-                'asunto': asunto
+            messages.error(
+                request,
+                "Debe proporcionar una dirección de correo electrónico válida."
+            )
+
+            return render(request, "reportes/reenviar.html", {
+                "tipo": tipo,
+                "tipo_display": tipo_display,
+                "default_mensaje": mensaje,
+                "email": email,
+                "asunto": asunto,
             })
 
         if not asunto:
-            asunto = f"[GRC] Reporte de {tipo_display} Solicitado"
+            asunto = f"[GRC] Reporte de {tipo_display} solicitado"
+
+        resend_api_key = getattr(settings, "RESEND_API_KEY", None)
+
+        remitente = getattr(
+            settings,
+            "RESEND_FROM_EMAIL",
+            "Sistema GRC <onboarding@resend.dev>"
+        )
+
+        if not resend_api_key:
+            messages.error(
+                request,
+                "No se ha configurado la clave RESEND_API_KEY."
+            )
+            return redirect("Aplicacion:reportes")
 
         try:
             excel_bytes = generar_excel_bytes(tipo, request.user)
@@ -797,42 +846,65 @@ def reenviar_reporte(request, tipo):
 
             cuerpo_correo = (
                 f"Estimado(a) usuario(a),\n\n"
-                f"SE HA ENVIADO EL REPORTE DE {tipo_display.upper()} QUE SE HA SOLICITADO.\n\n"
+                f"Se ha enviado el reporte de "
+                f"{tipo_display.upper()} solicitado.\n\n"
                 f"--------------------------------------------------\n"
-                f"Mensaje Notificación:\n{mensaje}\n"
+                f"Mensaje de notificación:\n"
+                f"{mensaje}\n"
                 f"--------------------------------------------------\n\n"
-                f"Adjunto a este correo encontrará el reporte en formato Excel ({filename}) con la información actualizada.\n\n"
+                f"Adjunto encontrará el reporte en formato Excel "
+                f"con la información actualizada.\n\n"
                 f"Atentamente,\n"
                 f"Plataforma GRC - Auditoría y Cumplimiento Normativo"
             )
 
-            email_msg = EmailMessage(
-                subject=asunto,
-                body=cuerpo_correo,
-                from_email=getattr(settings, 'DEFAULT_FROM_EMAIL', 'noreply@grc.com'),
-                to=[email]
+            archivo_base64 = base64.b64encode(
+                excel_bytes
+            ).decode("utf-8")
+
+            resend.api_key = resend_api_key
+
+            resend.Emails.send({
+                "from": remitente,
+                "to": [email],
+                "subject": asunto,
+                "text": cuerpo_correo,
+                "attachments": [
+                    {
+                        "filename": filename,
+                        "content": archivo_base64,
+                    }
+                ],
+            })
+
+            messages.success(
+                request,
+                "CORREO ENVIADO CORRECTAMENTE"
             )
-            email_msg.attach(filename, excel_bytes, 'application/vnd.ms-excel')
-            try:
-                sent = email_msg.send(fail_silently=True)
-                messages.success(request, 'CORREO ENVIADO CORRECTAMENTE')
-            except Exception:
-                messages.error(request, 'SU CORREO NO PUDO SER ENVIADO CORRECTAMENTE')
 
-            return redirect('Aplicacion:reportes')
-        except Exception as e:
-            messages.error(request, 'SU CORREO NO PUDO SER ENVIADO CORRECTAMENTE')
-            return redirect('Aplicacion:reportes')
+        except Exception as error:
+            print(f"Error al enviar correo con Resend: {error}")
 
-    default_mensaje = f"SE HA ENVIADO EL REPORTE DE {tipo_display.upper()} QUE SE HA SOLICITADO."
-    asunto_def = f"[GRC] Reporte de {tipo_display} Solicitado"
+            messages.error(
+                request,
+                f"SU CORREO NO PUDO SER ENVIADO: {error}"
+            )
 
-    return render(request, 'reportes/reenviar.html', {
-        'tipo': tipo,
-        'tipo_display': tipo_display,
-        'default_mensaje': default_mensaje,
-        'asunto': asunto_def,
-        'email': request.user.email if request.user.email else ''
+        return redirect("Aplicacion:reportes")
+
+    default_mensaje = (
+        f"SE HA ENVIADO EL REPORTE DE "
+        f"{tipo_display.upper()} QUE SE HA SOLICITADO."
+    )
+
+    asunto_def = f"[GRC] Reporte de {tipo_display} solicitado"
+
+    return render(request, "reportes/reenviar.html", {
+        "tipo": tipo,
+        "tipo_display": tipo_display,
+        "default_mensaje": default_mensaje,
+        "asunto": asunto_def,
+        "email": request.user.email if request.user.email else "",
     })
 
 # ─── Tour Guiado ─────────────────────────────────────────

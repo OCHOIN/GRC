@@ -1,0 +1,4 @@
+Evidencia digital oficial GRC Nro 4
+Hallazgo: HAL-AUD-2025-004-04
+Plan: PA-HAL-AUD-2025-004-04
+Fecha: 2026-07-29
