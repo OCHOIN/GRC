@@ -67,9 +67,12 @@ WSGI_APPLICATION = 'GRC.wsgi.application'
 
 DATABASES = {
     "default": dj_database_url.config(
-        default="postgresql://grc_user:grc_pass123@localhost:5433/grc_db",
+        default=os.getenv(
+            "DATABASE_URL",
+            "postgresql://grc_user:grc_pass123@localhost:5433/grc_db"
+        ),
         conn_max_age=600,
-        ssl_require=False,
+        ssl_require=not DEBUG,
     )
 }
 
