@@ -9,3 +9,7 @@ __pycache__/
 __pycache__/
 *.pyc
 *.dump
+
+__pycache__/
+*.pyc
+*.dump

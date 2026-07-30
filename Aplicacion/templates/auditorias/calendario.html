@@ -9,7 +9,9 @@
     </div>
     <div>
         <a href="{% url 'Aplicacion:auditorias_lista' %}" class="btn btn-outline-secondary btn-sm font-weight-bold mr-2"><i class="fa fa-list"></i> Vista Lista</a>
+        {% if user|has_group:"Administrador" or user|has_group:"Auditor" %}
         <a href="{% url 'Aplicacion:auditorias_create' %}" class="btn btn-primary btn-sm font-weight-bold"><i class="fa fa-plus"></i> Nueva Auditoría</a>
+        {% endif %}
     </div>
 </div>
 

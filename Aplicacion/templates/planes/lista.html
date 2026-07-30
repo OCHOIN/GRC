@@ -8,7 +8,9 @@
         <p class="text-muted small mb-0">Gestión, avance y seguimiento de planes de mitigación de hallazgos</p>
     </div>
     <div>
+        {% if user|has_group:"Administrador" or user|has_group:"Auditor" %}
         <a href="{% url 'Aplicacion:planes_create' %}" class="btn btn-primary btn-sm font-weight-bold"><i class="fa fa-plus"></i> Nuevo Plan de Acción</a>
+        {% endif %}
     </div>
 </div>
 
@@ -71,9 +73,13 @@
                         <td>{{ p.responsable|default:"Sin asignar" }}</td>
                         <td class="text-center">
                             <div class="btn-group btn-group-sm" role="group">
+                                {% if user|has_group:"Administrador" or user|has_group:"Auditor" %}
                                 <a href="{% url 'Aplicacion:planes_update' p.pk %}" class="btn btn-warning" title="Editar"><i class="fa fa-pencil"></i></a>
+                                {% endif %}
                                 <a href="{% url 'Aplicacion:generar_qr' 'plan' p.pk %}" class="btn btn-dark" title="Generar QR"><i class="fa fa-qrcode"></i></a>
+                                {% if user|has_group:"Administrador" %}
                                 <a href="javascript:void(0);" class="btn btn-danger" onclick="confirmarEliminacion('{% url 'Aplicacion:planes_delete' p.pk %}', '¿Eliminar el plan de acción {{ p.codigo }}?')" title="Eliminar"><i class="fa fa-trash"></i></a>
+                                {% endif %}
                             </div>
                         </td>
                     </tr>

@@ -251,8 +251,10 @@ class AuditoriaListView(LoginRequiredMixin, ListView):
         return ctx
 
 @login_required
-@login_required
 def auditoria_create(request):
+    if is_responsable(request.user):
+        messages.error(request, 'No tienes permiso para crear auditorías.')
+        return redirect('Aplicacion:index')
     if request.method == 'POST':
         codigo = request.POST['codigo']
         titulo = request.POST['titulo']
@@ -296,6 +298,9 @@ def auditoria_create(request):
 
 @login_required
 def auditoria_update(request, pk):
+    if is_responsable(request.user):
+        messages.error(request, 'No tienes permiso para editar auditorías.')
+        return redirect('Aplicacion:index')
     a = get_obj_or_404_filtered(Auditoria, request.user, pk=pk)
     if request.method == 'POST':
         a.codigo = request.POST['codigo']
@@ -324,6 +329,9 @@ def auditoria_update(request, pk):
 
 @login_required
 def auditoria_delete(request, pk):
+    if is_responsable(request.user):
+        messages.error(request, 'No tienes permiso para eliminar auditorías.')
+        return redirect('Aplicacion:index')
     a = get_obj_or_404_filtered(Auditoria, request.user, pk=pk)
     cod = a.codigo
     a.delete()
@@ -427,6 +435,9 @@ class NormativaListView(LoginRequiredMixin, ListView):
 
 @login_required
 def normativa_create(request):
+    if not is_admin(request.user) and not is_auditor(request.user):
+        messages.error(request, 'No tienes permiso para crear normativas.')
+        return redirect('Aplicacion:index')
     if request.method == 'POST':
         Normativa.objects.create(
             codigo=request.POST['codigo'], titulo=request.POST['titulo'],
@@ -441,6 +452,9 @@ def normativa_create(request):
 
 @login_required
 def normativa_update(request, pk):
+    if not is_admin(request.user) and not is_auditor(request.user):
+        messages.error(request, 'No tienes permiso para editar normativas.')
+        return redirect('Aplicacion:index')
     n = get_object_or_404(Normativa, pk=pk)
     if request.method == 'POST':
         n.codigo = request.POST['codigo']
@@ -458,6 +472,9 @@ def normativa_update(request, pk):
 
 @login_required
 def normativa_delete(request, pk):
+    if not is_admin(request.user):
+        messages.error(request, 'No tienes permiso para eliminar normativas.')
+        return redirect('Aplicacion:index')
     get_object_or_404(Normativa, pk=pk).delete()
     messages.success(request, 'Normativa eliminada.')
     return redirect('Aplicacion:normativas_lista')
@@ -486,10 +503,11 @@ class HallazgoListView(LoginRequiredMixin, ListView):
 
 @login_required
 def hallazgo_create(request):
+    if is_responsable(request.user):
+        messages.error(request, 'No tienes permiso para crear hallazgos.')
+        return redirect('Aplicacion:index')
     if request.method == 'POST':
         auditado_id = request.POST.get('auditado') or None
-        if is_responsable(request.user) and not auditado_id:
-            auditado_id = request.user.id
         h = Hallazgo.objects.create(
             codigo=request.POST['codigo'],
             auditoria_id=request.POST['auditoria'],
@@ -520,6 +538,9 @@ def hallazgo_create(request):
 
 @login_required
 def hallazgo_update(request, pk):
+    if is_responsable(request.user):
+        messages.error(request, 'No tienes permiso para editar hallazgos.')
+        return redirect('Aplicacion:index')
     h = get_obj_or_404_filtered(Hallazgo, request.user, pk=pk)
     if request.method == 'POST':
         h.codigo = request.POST['codigo']
@@ -543,6 +564,9 @@ def hallazgo_update(request, pk):
 
 @login_required
 def hallazgo_delete(request, pk):
+    if is_responsable(request.user):
+        messages.error(request, 'No tienes permiso para eliminar hallazgos.')
+        return redirect('Aplicacion:index')
     get_obj_or_404_filtered(Hallazgo, request.user, pk=pk).delete()
     messages.success(request, 'Hallazgo eliminado.')
     return redirect('Aplicacion:hallazgos_lista')
@@ -555,6 +579,8 @@ def matriz_riesgos(request):
 @login_required
 def matriz_riesgos_api(request):
     if request.method == 'POST':
+        if is_responsable(request.user):
+            return JsonResponse({'status': 'error', 'message': 'No tienes permiso para modificar la matriz de riesgos.'}, status=403)
         try:
             data = json.loads(request.body)
             h = get_obj_or_404_filtered(Hallazgo, request.user, pk=data['id'])
@@ -629,10 +655,11 @@ class PlanAccionListView(LoginRequiredMixin, ListView):
 
 @login_required
 def plan_create(request):
+    if is_responsable(request.user):
+        messages.error(request, 'No tienes permiso para crear planes de acción.')
+        return redirect('Aplicacion:index')
     if request.method == 'POST':
         responsable_id = request.POST.get('responsable') or None
-        if is_responsable(request.user) and not responsable_id:
-            responsable_id = request.user.id
         p = PlanAccion.objects.create(
             codigo=request.POST['codigo'],
             hallazgo_id=request.POST['hallazgo'],
@@ -663,6 +690,9 @@ def plan_create(request):
 
 @login_required
 def plan_update(request, pk):
+    if is_responsable(request.user):
+        messages.error(request, 'No tienes permiso para editar planes de acción.')
+        return redirect('Aplicacion:index')
     p = get_obj_or_404_filtered(PlanAccion, request.user, pk=pk)
     if request.method == 'POST':
         p.codigo = request.POST['codigo']
@@ -691,6 +721,9 @@ def plan_update(request, pk):
 
 @login_required
 def plan_delete(request, pk):
+    if is_responsable(request.user):
+        messages.error(request, 'No tienes permiso para eliminar planes de acción.')
+        return redirect('Aplicacion:index')
     get_obj_or_404_filtered(PlanAccion, request.user, pk=pk).delete()
     messages.success(request, 'Plan de acción eliminado.')
     return redirect('Aplicacion:planes_lista')
@@ -708,6 +741,9 @@ class EvidenciaListView(LoginRequiredMixin, ListView):
 
 @login_required
 def evidencia_create(request):
+    if is_responsable(request.user):
+        messages.error(request, 'No tienes permiso para subir evidencias.')
+        return redirect('Aplicacion:index')
     if request.method == 'POST':
         Evidencia.objects.create(
             plan_accion_id=request.POST.get('plan_accion') or None,
@@ -726,6 +762,9 @@ def evidencia_create(request):
 
 @login_required
 def evidencia_delete(request, pk):
+    if is_responsable(request.user):
+        messages.error(request, 'No tienes permiso para eliminar evidencias.')
+        return redirect('Aplicacion:index')
     get_obj_or_404_filtered(Evidencia, request.user, pk=pk).delete()
     messages.success(request, 'Evidencia eliminada.')
     return redirect('Aplicacion:evidencias_lista')

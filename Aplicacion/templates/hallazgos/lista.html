@@ -8,7 +8,9 @@
     </div>
     <div>
         <a href="{% url 'Aplicacion:matriz_riesgos' %}" class="btn btn-danger btn-sm font-weight-bold mr-2"><i class="fa fa-th"></i> Matriz de Riesgos</a>
+        {% if user|has_group:"Administrador" or user|has_group:"Auditor" %}
         <a href="{% url 'Aplicacion:hallazgos_create' %}" class="btn btn-primary btn-sm font-weight-bold"><i class="fa fa-plus"></i> Nuevo Hallazgo</a>
+        {% endif %}
     </div>
 </div>
 
@@ -95,9 +97,13 @@
                         </td>
                         <td class="text-center">
                             <div class="btn-group btn-group-sm" role="group">
+                                {% if user|has_group:"Administrador" or user|has_group:"Auditor" %}
                                 <a href="{% url 'Aplicacion:hallazgos_update' h.pk %}" class="btn btn-warning" title="Editar"><i class="fa fa-pencil"></i></a>
+                                {% endif %}
                                 <a href="{% url 'Aplicacion:generar_qr' 'hallazgo' h.pk %}" class="btn btn-dark" title="QR"><i class="fa fa-qrcode"></i></a>
+                                {% if user|has_group:"Administrador" %}
                                 <a href="javascript:void(0);" class="btn btn-danger" onclick="confirmarEliminacion('{% url 'Aplicacion:hallazgos_delete' h.pk %}', '¿Eliminar {{ h.codigo }}?')" title="Eliminar"><i class="fa fa-trash"></i></a>
+                                {% endif %}
                             </div>
                         </td>
                     </tr>
@@ -244,7 +250,9 @@ $(document).ready(function() {
                         if (idx > 0) dt.row(dtRows2[idx - 1]).node().click();
                     }
                 } else if (e.key === 'Enter') {
+                    {% if user|has_group:"Administrador" or user|has_group:"Auditor" %}
                     if (hallazgoActual) window.location.href = '{% url "Aplicacion:hallazgos_update" 0 %}'.replace('0', hallazgoActual.id);
+                    {% endif %}
                 }
             });
         }
@@ -267,7 +275,12 @@ $(document).ready(function() {
                     if (!filaSeleccionada) { dt.row(d3[d3.length - 1]).node().click(); }
                     else { var ix = dt.row(filaSeleccionada).index(); if (ix > 0) dt.row(d3[ix - 1]).node().click(); }
                 }
-                if (k === 13) { e.preventDefault(); if (hallazgoActual) window.location.href = '{% url "Aplicacion:hallazgos_update" 0 %}'.replace('0', hallazgoActual.id); }
+                if (k === 13) {
+                    e.preventDefault();
+                    {% if user|has_group:"Administrador" or user|has_group:"Auditor" %}
+                    if (hallazgoActual) window.location.href = '{% url "Aplicacion:hallazgos_update" 0 %}'.replace('0', hallazgoActual.id);
+                    {% endif %}
+                }
             });
         }
     }

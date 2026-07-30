@@ -9,7 +9,9 @@
     </div>
     <div>
         <a href="{% url 'Aplicacion:hallazgos_lista' %}" class="btn btn-outline-secondary btn-sm font-weight-bold mr-2"><i class="fa fa-list"></i> Lista de Hallazgos</a>
+        {% if user|has_group:"Administrador" or user|has_group:"Auditor" %}
         <a href="{% url 'Aplicacion:hallazgos_create' %}" class="btn btn-primary btn-sm font-weight-bold"><i class="fa fa-plus"></i> Nuevo Hallazgo</a>
+        {% endif %}
     </div>
 </div>
 
@@ -79,7 +81,8 @@ function cargarMatriz() {
             cell.append(badge);
         });
 
-        // Initialize jQuery UI Draggable and Droppable
+        // Initialize jQuery UI Draggable and Droppable (only for Admin/Auditor)
+        {% if user|has_group:"Administrador" or user|has_group:"Auditor" %}
         $('.risk-item').draggable({
             containment: '#matriz-grid',
             scroll: false,
@@ -117,6 +120,7 @@ function cargarMatriz() {
                 });
             }
         });
+        {% endif %}
     });
 }
 

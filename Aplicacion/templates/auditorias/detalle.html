@@ -79,7 +79,9 @@
 
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h5 class="font-weight-bold mb-0 text-dark"><i class="fa fa-exclamation-triangle text-warning"></i> Hallazgos de la Auditoría</h5>
+                    {% if user|has_group:"Administrador" or user|has_group:"Auditor" %}
                     <a href="{% url 'Aplicacion:hallazgos_create' %}" class="btn btn-sm btn-outline-primary"><i class="fa fa-plus"></i> Registrar Hallazgo</a>
+                    {% endif %}
                 </div>
 
                 <div class="table-responsive">
@@ -124,7 +126,9 @@
                 <div class="mt-4 pt-3 border-top d-flex justify-content-between">
                     <a href="{% url 'Aplicacion:auditorias_lista' %}" class="btn btn-secondary font-weight-bold"><i class="fa fa-arrow-left"></i> Volver</a>
                     <div>
+                        {% if user|has_group:"Administrador" or user|has_group:"Auditor" %}
                         <a href="{% url 'Aplicacion:auditorias_update' obj.pk %}" class="btn btn-warning font-weight-bold"><i class="fa fa-pencil"></i> Editar Auditoría</a>
+                        {% endif %}
                     </div>
                 </div>
             </div>
