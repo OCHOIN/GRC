@@ -1,0 +1,58 @@
+{% extends 'PlantillaGeneral.html' %}
+{% load static %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="font-weight-bold text-dark mb-0"><i class="fa fa-calendar text-primary"></i> Programación Anual de Auditorías</h2>
+        <p class="text-muted small mb-0">Calendario interactivo de planificación para auditorías internas y externas</p>
+    </div>
+    <div>
+        <a href="{% url 'Aplicacion:auditorias_lista' %}" class="btn btn-outline-secondary btn-sm font-weight-bold mr-2"><i class="fa fa-list"></i> Vista Lista</a>
+        <a href="{% url 'Aplicacion:auditorias_create' %}" class="btn btn-primary btn-sm font-weight-bold"><i class="fa fa-plus"></i> Nueva Auditoría</a>
+    </div>
+</div>
+
+<div class="card shadow border-0 rounded-lg">
+    <div class="card-body p-4">
+        <div class="mb-3 d-flex justify-content-end">
+            <span class="badge px-3 py-2 mr-2 text-white" style="background-color: #28a745;"><i class="fa fa-circle"></i> Auditoría Interna</span>
+            <span class="badge px-3 py-2 mr-2 text-white" style="background-color: #17a2b8;"><i class="fa fa-circle"></i> Auditoría Externa</span>
+            <span class="badge px-3 py-2 mr-2 text-white" style="background-color: #6c757d;"><i class="fa fa-circle"></i> Finalizada</span>
+            <span class="badge px-3 py-2 text-white" style="background-color: #dc3545;"><i class="fa fa-circle"></i> Cancelada</span>
+        </div>
+        <div id="calendar" style="min-height: 600px;"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var calendarEl = document.getElementById('calendar');
+    var calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        locale: 'es',
+        headerToolbar: {
+            left: 'prev,next today',
+            center: 'title',
+            right: 'dayGridMonth,timeGridWeek,listYear'
+        },
+        buttonText: {
+            today: 'Hoy',
+            month: 'Mes',
+            week: 'Semana',
+            list: 'Lista Anual'
+        },
+        events: '{% url "Aplicacion:auditorias_calendario_api" %}',
+        eventClick: function(info) {
+            info.jsEvent.preventDefault();
+            if (info.event.url) {
+                window.location.href = info.event.url;
+            }
+        }
+    });
+    calendar.render();
+});
+</script>
+{% endblock %}

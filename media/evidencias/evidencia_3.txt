@@ -1,0 +1,4 @@
+Evidencia digital oficial GRC Nro 3
+Hallazgo: HAL-AUD-2025-003-03
+Plan: PA-HAL-AUD-2025-003-03
+Fecha: 2026-07-28

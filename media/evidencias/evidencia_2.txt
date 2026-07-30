@@ -1,0 +1,4 @@
+Evidencia digital oficial GRC Nro 2
+Hallazgo: HAL-AUD-2025-002-02
+Plan: PA-HAL-AUD-2025-002-02
+Fecha: 2026-07-28

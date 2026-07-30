@@ -1,0 +1,214 @@
+{% load static %}
+
+<!doctype html>
+<html class="no-js" lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="x-ua-compatible" content="ie=edge">
+	<title>Plataforma de Auditoría y Cumplimiento Normativo (GRC)</title>
+	<meta name="description" content="Plataforma GRC - Gestión de Auditorías, Normativas, Hallazgos y Planes de Acción">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	
+	<link rel="shortcut icon" type="image/x-icon" href="{% static 'img/favicon.ico' %}">
+    
+    <!-- Theme CSS -->
+    <link rel="stylesheet" href="{% static 'css/droid.css' %}">
+    <link rel="stylesheet" href="{% static 'css/icofont.css' %}">
+    <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}">
+	<link rel="stylesheet" href="{% static 'css/animate.css' %}">
+	<link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %}">
+	<link rel="stylesheet" href="{% static 'css/meanmenu.min.css' %}">
+	<link rel="stylesheet" href="{% static 'css/venobox.css' %}">
+	<link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+	<link rel="stylesheet" href="{% static 'style.css' %}">
+	<link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+
+    <!-- Third Party CSS CDN -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.0.1/dist/driver.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
+    {% block extra_css %}{% endblock %}
+	<script src="{% static 'js/vendor/modernizr-2.8.3.min.js' %}"></script>
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+	<script>
+	function confirmarEliminacion(url, mensaje) {
+	    Swal.fire({
+	        title: '¿Confirmar eliminación?',
+	        text: mensaje || 'Esta acción no se puede deshacer.',
+	        icon: 'warning',
+	        showCancelButton: true,
+	        confirmButtonColor: '#dc3545',
+	        cancelButtonColor: '#6c757d',
+	        confirmButtonText: '<i class="fa fa-trash"></i> Sí, eliminar',
+	        cancelButtonText: 'Cancelar'
+	    }).then((result) => {
+	        if (result.isConfirmed) {
+	            window.location.href = url;
+	        }
+	    });
+	}
+	</script>
+</head>
+<body>
+	<div class="wrapper">
+		<!--Header Area Start-->
+		<header>
+		    <div class="header-container">
+		        <!--Header Top Area Start-->
+		        <div class="header-top-area default-bg">
+		            <div class="container-fluid px-4">
+		                <div class="row align-items-center">
+                            <div class="col-md-6 col-sm-12">
+                                <div class="header-top-left">
+                                    <p class="mb-0 text-white"><i class="fa fa-shield"></i> <strong>PLATAFORMA GRC</strong> | Auditoría y Cumplimiento Normativo</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-12">
+                                <div class="header-top-right text-right">
+                                    {% if user.is_authenticated %}
+                                        <span class="text-white mr-3">
+                                            <i class="fa fa-user-circle"></i> {{ user.username }} 
+                                            <span class="badge badge-info">
+                                                {% if user.groups.all %}
+                                                    {{ user.groups.all.0.name }}
+                                                {% else %}
+                                                    Usuario
+                                                {% endif %}
+                                            </span>
+                                        </span>
+                                        <a href="{% url 'Aplicacion:logout' %}" class="btn btn-sm btn-outline-light"><i class="fa fa-sign-out"></i> Cerrar Sesión</a>
+                                    {% else %}
+                                        <a href="{% url 'Aplicacion:login' %}" class="btn btn-sm btn-outline-light mr-2"><i class="fa fa-sign-in"></i> Iniciar Sesión</a>
+                                        <a href="{% url 'Aplicacion:register' %}" class="btn btn-sm btn-warning"><i class="fa fa-user-plus"></i> Registrarse</a>
+                                    {% endif %}
+                                </div>
+                            </div>
+		                </div>
+		            </div>
+		        </div>
+		        <!--Header Top Area End-->
+		        <!--Header Bottom Area Start-->
+		        <div class="header-bottom-area header-sticky">
+		            <div class="container-fluid px-4">
+		                <div class="row align-items-center">
+		                    <div class="col-md-3">
+		                        <div class="header-logo">
+		                            <a href="{% url 'Aplicacion:index' %}">
+                                        <h3 style="color: #cbb58b; font-weight: bold; margin: 0;"><i class="fa fa-gavel"></i> GRC AUDIT</h3>
+                                    </a>
+		                        </div>
+		                    </div>
+		                    <div class="col-md-9">
+		                        <div class="header-menu-area text-right">
+		                            <nav>
+		{% if user.is_authenticated %}
+    <ul class="main-menu">
+        {% if user|has_group:"Administrador" %}<li><a href="{% url 'Aplicacion:dashboard' %}"><i class="fa fa-dashboard"></i> Dashboard</a></li>{% endif %}
+        <li><a href="{% url 'Aplicacion:auditorias_lista' %}"><i class="fa fa-calendar-check-o"></i> Auditorías</a></li>
+        <li><a href="{% url 'Aplicacion:normativas_lista' %}"><i class="fa fa-book"></i> Normativas</a></li>
+        {% if user|has_group:"Administrador" %}
+            <li><a href="{% url 'Aplicacion:auditores_lista' %}"><i class="fa fa-users"></i> Auditores</a></li>
+        {% endif %}
+        <li><a href="{% url 'Aplicacion:hallazgos_lista' %}"><i class="fa fa-exclamation-triangle"></i> Hallazgos</a></li>
+        <li><a href="{% url 'Aplicacion:planes_lista' %}"><i class="fa fa-tasks"></i> Planes de Acción</a></li>
+        <li><a href="{% url 'Aplicacion:evidencias_lista' %}"><i class="fa fa-folder-open"></i> Evidencias</a></li>
+        {% if user|has_group:"Administrador" %}<li><a href="{% url 'Aplicacion:reportes' %}"><i class="fa fa-bar-chart"></i> Reportes</a></li>{% endif %}
+    </ul>
+{% endif %}		                            </nav>
+		                        </div>
+		                    </div>
+		                </div>
+		            </div>
+		        </div>
+		        <!--Header Bottom Area End-->
+		    </div>
+		</header>
+		<!--Header Area End-->
+
+		<!-- Main Content Area Container -->
+		<div class="content-area py-4" style="min-height: 75vh; background-color: #f4f6f9;">
+		    <div class="container-fluid px-4">
+		        		{% if messages %}
+		<script>
+		document.addEventListener("DOMContentLoaded", function() {
+		    {% for message in messages %}
+		    Swal.fire({
+		      icon: '{% if "error" in message.tags %}error{% elif "warning" in message.tags %}warning{% elif "success" in message.tags %}success{% else %}info{% endif %}',
+		      title: '{{ message|escapejs }}',
+		      confirmButtonColor: '{% if "error" in message.tags %}#dc3545{% else %}#17a2b8{% endif %}',
+		      confirmButtonText: 'Aceptar'
+		    });
+		    {% endfor %}
+		});
+		</script>
+		{% endif %}
+		        
+		        {% block contenido %}{% endblock %}
+		    </div>
+		</div>
+
+		<!--Footer Area Start-->
+		<footer>
+		    <div class="footer-container">
+		        <div class="footer-bottom-area pt-20 pb-20 black-bg">
+		            <div class="container text-center">
+		               <p class="text-white mb-0"><span>&copy;</span> Plataforma GRC - Auditoría y Cumplimiento Normativo | Todos los derechos reservados.</p>
+		            </div>
+		        </div>
+		    </div>
+		</footer>
+		<!--Footer Area End-->
+	</div>
+
+    <!-- Scripts -->
+	<script src="{% static 'js/vendor/jquery-1.12.4.min.js' %}"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+	<script src="{% static 'js/popper.min.js' %}"></script>
+	<script src="{% static 'js/bootstrap.min.js' %}"></script>
+	<script src="{% static 'js/owl.carousel.min.js' %}"></script>
+	<script src="{% static 'js/jquery.meanmenu.min.js' %}"></script>
+	<script src="{% static 'js/wow.min.js' %}"></script>
+	<script src="{% static 'js/venobox.min.js' %}"></script>
+
+    <!-- Third Party JS CDN -->
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/locales/es.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+    function getCookie(name) {
+        var cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            var cookies = document.cookie.split(';');
+            for (var i = 0; i < cookies.length; i++) {
+                var cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+    var csrftoken = getCookie('csrftoken');
+    $.ajaxSetup({
+        beforeSend: function(xhr, settings) {
+            if (!/^(GET|HEAD|OPTIONS|TRACE)$/i.test(settings.type) && !this.crossDomain) {
+                xhr.setRequestHeader("X-CSRFToken", csrftoken);
+            }
+        }
+    });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/hotkeys-js@3.13.7/dist/hotkeys.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/driver.js@1.0.1/dist/driver.js.iife.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/localization/messages_es.min.js"></script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
+

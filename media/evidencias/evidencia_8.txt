@@ -1,0 +1,4 @@
+Evidencia digital oficial GRC Nro 8
+Hallazgo: HAL-AUD-2025-008-08
+Plan: PA-HAL-AUD-2025-008-08
+Fecha: 2026-07-28

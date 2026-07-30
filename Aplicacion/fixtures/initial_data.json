@@ -1,0 +1,1085 @@
+[
+{
+  "model": "Aplicacion.normativa",
+  "pk": 1,
+  "fields": {
+    "titulo": "Sistema de Gestión de Calidad",
+    "descripcion": "",
+    "codigo": "ISO-9001-2015",
+    "fecha_emision": "2024-01-01",
+    "fecha_vencimiento": "2027-01-01",
+    "archivo": "",
+    "activa": true,
+    "created_at": "2026-07-29T02:44:52.328Z"
+  }
+},
+{
+  "model": "Aplicacion.normativa",
+  "pk": 2,
+  "fields": {
+    "titulo": "Sistema de Gestión Ambiental",
+    "descripcion": "",
+    "codigo": "ISO-14001-2015",
+    "fecha_emision": "2024-03-01",
+    "fecha_vencimiento": "2027-03-01",
+    "archivo": "",
+    "activa": true,
+    "created_at": "2026-07-29T02:44:52.331Z"
+  }
+},
+{
+  "model": "Aplicacion.normativa",
+  "pk": 3,
+  "fields": {
+    "titulo": "Seguridad y Salud en el Trabajo",
+    "descripcion": "",
+    "codigo": "ISO-45001-2018",
+    "fecha_emision": "2024-05-01",
+    "fecha_vencimiento": "2027-05-01",
+    "archivo": "",
+    "activa": true,
+    "created_at": "2026-07-29T02:44:52.335Z"
+  }
+},
+{
+  "model": "Aplicacion.normativa",
+  "pk": 4,
+  "fields": {
+    "titulo": "Ley Sarbanes-Oxley",
+    "descripcion": "",
+    "codigo": "SOX",
+    "fecha_emision": "2023-01-01",
+    "fecha_vencimiento": null,
+    "archivo": "",
+    "activa": true,
+    "created_at": "2026-07-29T02:44:52.338Z"
+  }
+},
+{
+  "model": "Aplicacion.normativa",
+  "pk": 5,
+  "fields": {
+    "titulo": "Sistema de Gestión de Seguridad de la Información",
+    "descripcion": "Especificación técnica y marco normativo internacional para Sistema de Gestión de Seguridad de la Información.",
+    "codigo": "ISO-27001-2022",
+    "fecha_emision": "2023-03-01",
+    "fecha_vencimiento": "2026-03-01",
+    "archivo": "",
+    "activa": true,
+    "created_at": "2026-07-29T03:00:04.880Z"
+  }
+},
+{
+  "model": "Aplicacion.normativa",
+  "pk": 6,
+  "fields": {
+    "titulo": "Gestión de Riesgos - Directrices",
+    "descripcion": "Especificación técnica y marco normativo internacional para Gestión de Riesgos - Directrices.",
+    "codigo": "ISO-31000-2018",
+    "fecha_emision": "2022-02-01",
+    "fecha_vencimiento": null,
+    "archivo": "",
+    "activa": true,
+    "created_at": "2026-07-29T03:00:04.887Z"
+  }
+},
+{
+  "model": "Aplicacion.normativa",
+  "pk": 7,
+  "fields": {
+    "titulo": "Ley Sarbanes-Oxley de Control Financiero",
+    "descripcion": "Especificación técnica y marco normativo internacional para Ley Sarbanes-Oxley de Control Financiero.",
+    "codigo": "SOX-ACT-2002",
+    "fecha_emision": "2021-01-01",
+    "fecha_vencimiento": null,
+    "archivo": "",
+    "activa": true,
+    "created_at": "2026-07-29T03:00:04.892Z"
+  }
+},
+{
+  "model": "Aplicacion.normativa",
+  "pk": 8,
+  "fields": {
+    "titulo": "Gobierno y Gestión de TI Empresarial",
+    "descripcion": "Especificación técnica y marco normativo internacional para Gobierno y Gestión de TI Empresarial.",
+    "codigo": "COBIT-2019",
+    "fecha_emision": "2023-04-15",
+    "fecha_vencimiento": "2027-04-15",
+    "archivo": "",
+    "activa": true,
+    "created_at": "2026-07-29T03:00:04.896Z"
+  }
+},
+{
+  "model": "Aplicacion.normativa",
+  "pk": 9,
+  "fields": {
+    "titulo": "Reglamento General de Protección de Datos",
+    "descripcion": "Especificación técnica y marco normativo internacional para Reglamento General de Protección de Datos.",
+    "codigo": "GDPR-COMPLIANCE",
+    "fecha_emision": "2022-08-01",
+    "fecha_vencimiento": null,
+    "archivo": "",
+    "activa": true,
+    "created_at": "2026-07-29T03:00:04.899Z"
+  }
+},
+{
+  "model": "Aplicacion.normativa",
+  "pk": 10,
+  "fields": {
+    "titulo": "Estándar de Seguridad de Datos para Tarjetas de Pago",
+    "descripcion": "Especificación técnica y marco normativo internacional para Estándar de Seguridad de Datos para Tarjetas de Pago.",
+    "codigo": "PCI-DSS-v4.0",
+    "fecha_emision": "2023-09-10",
+    "fecha_vencimiento": "2026-09-10",
+    "archivo": "",
+    "activa": true,
+    "created_at": "2026-07-29T03:00:04.903Z"
+  }
+},
+{
+  "model": "Aplicacion.normativa",
+  "pk": 11,
+  "fields": {
+    "titulo": "Marco de Ciberseguridad NIST",
+    "descripcion": "Especificación técnica y marco normativo internacional para Marco de Ciberseguridad NIST.",
+    "codigo": "NIST-CSF-2.0",
+    "fecha_emision": "2024-01-01",
+    "fecha_vencimiento": "2027-01-01",
+    "archivo": "",
+    "activa": true,
+    "created_at": "2026-07-29T03:00:04.906Z"
+  }
+},
+{
+  "model": "Aplicacion.auditor",
+  "pk": 1,
+  "fields": {
+    "user": null,
+    "nombres": "Carlos",
+    "apellidos": "Mendoza",
+    "email": "carlos@example.com",
+    "telefono": "",
+    "especialidad": "Calidad",
+    "certificaciones": "",
+    "activo": true,
+    "created_at": "2026-07-29T02:44:52.343Z"
+  }
+},
+{
+  "model": "Aplicacion.auditor",
+  "pk": 2,
+  "fields": {
+    "user": null,
+    "nombres": "María",
+    "apellidos": "González",
+    "email": "maria@example.com",
+    "telefono": "",
+    "especialidad": "Ambiental",
+    "certificaciones": "",
+    "activo": true,
+    "created_at": "2026-07-29T02:44:52.347Z"
+  }
+},
+{
+  "model": "Aplicacion.auditor",
+  "pk": 3,
+  "fields": {
+    "user": null,
+    "nombres": "Pedro",
+    "apellidos": "Ramírez",
+    "email": "pedro@example.com",
+    "telefono": "",
+    "especialidad": "Seguridad",
+    "certificaciones": "",
+    "activo": true,
+    "created_at": "2026-07-29T02:44:52.351Z"
+  }
+},
+{
+  "model": "Aplicacion.auditor",
+  "pk": 4,
+  "fields": {
+    "user": 2,
+    "nombres": "Carlos",
+    "apellidos": "Mendoza",
+    "email": "carlos.mendoza@grc.com",
+    "telefono": "+593 99 123 4567",
+    "especialidad": "Calidad e ISO 9001",
+    "certificaciones": "Certificación Líder Internacional en Calidad e ISO 9001",
+    "activo": true,
+    "created_at": "2026-07-29T03:00:04.910Z"
+  }
+},
+{
+  "model": "Aplicacion.auditor",
+  "pk": 5,
+  "fields": {
+    "user": null,
+    "nombres": "María",
+    "apellidos": "González",
+    "email": "maria.gonzalez@grc.com",
+    "telefono": "+593 99 123 4567",
+    "especialidad": "Ciberseguridad e ISO 27001",
+    "certificaciones": "Certificación Líder Internacional en Ciberseguridad e ISO 27001",
+    "activo": true,
+    "created_at": "2026-07-29T03:00:04.914Z"
+  }
+},
+{
+  "model": "Aplicacion.auditor",
+  "pk": 6,
+  "fields": {
+    "user": null,
+    "nombres": "Pedro",
+    "apellidos": "Ramírez",
+    "email": "pedro.ramirez@grc.com",
+    "telefono": "+593 99 123 4567",
+    "especialidad": "Seguridad y Salud Laboral",
+    "certificaciones": "Certificación Líder Internacional en Seguridad y Salud Laboral",
+    "activo": true,
+    "created_at": "2026-07-29T03:00:04.918Z"
+  }
+},
+{
+  "model": "Aplicacion.auditor",
+  "pk": 7,
+  "fields": {
+    "user": null,
+    "nombres": "Laura",
+    "apellidos": "Fernández",
+    "email": "laura.fernandez@grc.com",
+    "telefono": "+593 99 123 4567",
+    "especialidad": "Gestión Ambiental y Sustentabilidad",
+    "certificaciones": "Certificación Líder Internacional en Gestión Ambiental y Sustentabilidad",
+    "activo": true,
+    "created_at": "2026-07-29T03:00:04.921Z"
+  }
+},
+{
+  "model": "Aplicacion.auditor",
+  "pk": 8,
+  "fields": {
+    "user": null,
+    "nombres": "Jorge",
+    "apellidos": "Sánchez",
+    "email": "jorge.sanchez@grc.com",
+    "telefono": "+593 99 123 4567",
+    "especialidad": "Auditoría Financiera y SOX",
+    "certificaciones": "Certificación Líder Internacional en Auditoría Financiera y SOX",
+    "activo": true,
+    "created_at": "2026-07-29T03:00:04.924Z"
+  }
+},
+{
+  "model": "Aplicacion.auditor",
+  "pk": 9,
+  "fields": {
+    "user": null,
+    "nombres": "Sofia",
+    "apellidos": "López",
+    "email": "sofia.lopez@grc.com",
+    "telefono": "+593 99 123 4567",
+    "especialidad": "Gobierno de TI y COBIT",
+    "certificaciones": "Certificación Líder Internacional en Gobierno de TI y COBIT",
+    "activo": true,
+    "created_at": "2026-07-29T03:00:04.928Z"
+  }
+},
+{
+  "model": "Aplicacion.auditor",
+  "pk": 10,
+  "fields": {
+    "user": null,
+    "nombres": "Diego",
+    "apellidos": "Torres",
+    "email": "diego.torres@grc.com",
+    "telefono": "+593 99 123 4567",
+    "especialidad": "Protección de Datos y Privacidad",
+    "certificaciones": "Certificación Líder Internacional en Protección de Datos y Privacidad",
+    "activo": true,
+    "created_at": "2026-07-29T03:00:04.932Z"
+  }
+},
+{
+  "model": "Aplicacion.auditor",
+  "pk": 11,
+  "fields": {
+    "user": null,
+    "nombres": "Elena",
+    "apellidos": "Vargas",
+    "email": "elena.vargas@grc.com",
+    "telefono": "+593 99 123 4567",
+    "especialidad": "Gestión de Riesgos Corporativos",
+    "certificaciones": "Certificación Líder Internacional en Gestión de Riesgos Corporativos",
+    "activo": true,
+    "created_at": "2026-07-29T03:00:04.935Z"
+  }
+},
+{
+  "model": "Aplicacion.auditor",
+  "pk": 12,
+  "fields": {
+    "user": null,
+    "nombres": "Andrés",
+    "apellidos": "Castro",
+    "email": "andres.castro@grc.com",
+    "telefono": "+593 99 123 4567",
+    "especialidad": "Seguridad Operacional",
+    "certificaciones": "Certificación Líder Internacional en Seguridad Operacional",
+    "activo": true,
+    "created_at": "2026-07-29T03:00:04.939Z"
+  }
+},
+{
+  "model": "Aplicacion.auditor",
+  "pk": 13,
+  "fields": {
+    "user": null,
+    "nombres": "Beatriz",
+    "apellidos": "Morales",
+    "email": "beatriz.morales@grc.com",
+    "telefono": "+593 99 123 4567",
+    "especialidad": "Cumplimiento Regulatorio y PCI-DSS",
+    "certificaciones": "Certificación Líder Internacional en Cumplimiento Regulatorio y PCI-DSS",
+    "activo": true,
+    "created_at": "2026-07-29T03:00:04.942Z"
+  }
+},
+{
+  "model": "Aplicacion.auditoria",
+  "pk": 1,
+  "fields": {
+    "codigo": "AUD-2025-001",
+    "tipo": "interna",
+    "titulo": "Auditoría de Calidad 1",
+    "alcance": "Alcance definido para esta auditoría.",
+    "objetivo": "Verificar cumplimiento normativo.",
+    "fecha_inicio": "2025-01-01",
+    "fecha_fin": "2025-01-08",
+    "estado": "planificada",
+    "norma": 1,
+    "auditor_lider": 1,
+    "year": 2025,
+    "trimestre": 1,
+    "created_at": "2026-07-29T02:44:52.357Z",
+    "updated_at": "2026-07-29T02:44:52.357Z",
+    "equipo_auditores": [],
+    "auditados": []
+  }
+},
+{
+  "model": "Aplicacion.auditoria",
+  "pk": 2,
+  "fields": {
+    "codigo": "AUD-2025-002",
+    "tipo": "externa",
+    "titulo": "Auditoría de Ambiental 2",
+    "alcance": "Alcance definido para esta auditoría.",
+    "objetivo": "Verificar cumplimiento normativo.",
+    "fecha_inicio": "2025-01-31",
+    "fecha_fin": "2025-02-07",
+    "estado": "en_curso",
+    "norma": 2,
+    "auditor_lider": 2,
+    "year": 2025,
+    "trimestre": 1,
+    "created_at": "2026-07-29T02:44:52.363Z",
+    "updated_at": "2026-07-29T02:44:52.363Z",
+    "equipo_auditores": [],
+    "auditados": []
+  }
+},
+{
+  "model": "Aplicacion.auditoria",
+  "pk": 3,
+  "fields": {
+    "codigo": "AUD-2025-003",
+    "tipo": "interna",
+    "titulo": "Auditoría de Seguridad 3",
+    "alcance": "Alcance definido para esta auditoría.",
+    "objetivo": "Verificar cumplimiento normativo.",
+    "fecha_inicio": "2025-03-02",
+    "fecha_fin": "2025-03-09",
+    "estado": "finalizada",
+    "norma": 3,
+    "auditor_lider": 3,
+    "year": 2025,
+    "trimestre": 1,
+    "created_at": "2026-07-29T02:44:52.368Z",
+    "updated_at": "2026-07-29T02:44:52.368Z",
+    "equipo_auditores": [],
+    "auditados": []
+  }
+},
+{
+  "model": "Aplicacion.auditoria",
+  "pk": 4,
+  "fields": {
+    "codigo": "AUD-2025-004",
+    "tipo": "externa",
+    "titulo": "Auditoría de Calidad 4",
+    "alcance": "Alcance definido para esta auditoría.",
+    "objetivo": "Verificar cumplimiento normativo.",
+    "fecha_inicio": "2025-04-01",
+    "fecha_fin": "2025-04-08",
+    "estado": "planificada",
+    "norma": 4,
+    "auditor_lider": 1,
+    "year": 2025,
+    "trimestre": 2,
+    "created_at": "2026-07-29T02:44:52.374Z",
+    "updated_at": "2026-07-29T02:44:52.374Z",
+    "equipo_auditores": [],
+    "auditados": []
+  }
+},
+{
+  "model": "Aplicacion.auditoria",
+  "pk": 5,
+  "fields": {
+    "codigo": "AUD-2025-005",
+    "tipo": "interna",
+    "titulo": "Auditoría de Ambiental 5",
+    "alcance": "Alcance definido para esta auditoría.",
+    "objetivo": "Verificar cumplimiento normativo.",
+    "fecha_inicio": "2025-05-01",
+    "fecha_fin": "2025-05-08",
+    "estado": "en_curso",
+    "norma": 1,
+    "auditor_lider": 2,
+    "year": 2025,
+    "trimestre": 2,
+    "created_at": "2026-07-29T02:44:52.380Z",
+    "updated_at": "2026-07-29T02:44:52.380Z",
+    "equipo_auditores": [],
+    "auditados": []
+  }
+},
+{
+  "model": "Aplicacion.auditoria",
+  "pk": 6,
+  "fields": {
+    "codigo": "AUD-2025-006",
+    "tipo": "externa",
+    "titulo": "Auditoría de Seguridad 6",
+    "alcance": "Alcance definido para esta auditoría.",
+    "objetivo": "Verificar cumplimiento normativo.",
+    "fecha_inicio": "2025-05-31",
+    "fecha_fin": "2025-06-07",
+    "estado": "finalizada",
+    "norma": 2,
+    "auditor_lider": 3,
+    "year": 2025,
+    "trimestre": 2,
+    "created_at": "2026-07-29T02:44:52.385Z",
+    "updated_at": "2026-07-29T02:44:52.385Z",
+    "equipo_auditores": [],
+    "auditados": []
+  }
+},
+{
+  "model": "Aplicacion.auditoria",
+  "pk": 7,
+  "fields": {
+    "codigo": "AUD-2025-007",
+    "tipo": "interna",
+    "titulo": "Auditoría Interna de Cumplimiento COBIT-2019",
+    "alcance": "Evaluación integral de procesos, sedes y matriz de riesgos correspondiente a la norma COBIT-2019.",
+    "objetivo": "Verificar la conformidad de los controles operativos y estratégicos.",
+    "fecha_inicio": "2025-08-08",
+    "fecha_fin": "2025-08-15",
+    "estado": "en_curso",
+    "norma": 8,
+    "auditor_lider": 10,
+    "year": 2025,
+    "trimestre": 3,
+    "created_at": "2026-07-29T03:00:04.949Z",
+    "updated_at": "2026-07-29T03:00:04.949Z",
+    "equipo_auditores": [],
+    "auditados": []
+  }
+},
+{
+  "model": "Aplicacion.auditoria",
+  "pk": 8,
+  "fields": {
+    "codigo": "AUD-2025-008",
+    "tipo": "externa",
+    "titulo": "Auditoría Externa de Cumplimiento GDPR-COMPLIANCE",
+    "alcance": "Evaluación integral de procesos, sedes y matriz de riesgos correspondiente a la norma GDPR-COMPLIANCE.",
+    "objetivo": "Verificar la conformidad de los controles operativos y estratégicos.",
+    "fecha_inicio": "2025-09-12",
+    "fecha_fin": "2025-09-19",
+    "estado": "finalizada",
+    "norma": 9,
+    "auditor_lider": 11,
+    "year": 2025,
+    "trimestre": 3,
+    "created_at": "2026-07-29T03:00:04.954Z",
+    "updated_at": "2026-07-29T03:00:04.954Z",
+    "equipo_auditores": [],
+    "auditados": []
+  }
+},
+{
+  "model": "Aplicacion.auditoria",
+  "pk": 9,
+  "fields": {
+    "codigo": "AUD-2025-009",
+    "tipo": "interna",
+    "titulo": "Auditoría Interna de Cumplimiento PCI-DSS-v4.0",
+    "alcance": "Evaluación integral de procesos, sedes y matriz de riesgos correspondiente a la norma PCI-DSS-v4.0.",
+    "objetivo": "Verificar la conformidad de los controles operativos y estratégicos.",
+    "fecha_inicio": "2025-10-17",
+    "fecha_fin": "2025-10-24",
+    "estado": "planificada",
+    "norma": 10,
+    "auditor_lider": 12,
+    "year": 2025,
+    "trimestre": 4,
+    "created_at": "2026-07-29T03:00:04.958Z",
+    "updated_at": "2026-07-29T03:00:04.958Z",
+    "equipo_auditores": [],
+    "auditados": []
+  }
+},
+{
+  "model": "Aplicacion.auditoria",
+  "pk": 10,
+  "fields": {
+    "codigo": "AUD-2025-010",
+    "tipo": "externa",
+    "titulo": "Auditoría Externa de Cumplimiento NIST-CSF-2.0",
+    "alcance": "Evaluación integral de procesos, sedes y matriz de riesgos correspondiente a la norma NIST-CSF-2.0.",
+    "objetivo": "Verificar la conformidad de los controles operativos y estratégicos.",
+    "fecha_inicio": "2025-11-21",
+    "fecha_fin": "2025-11-28",
+    "estado": "en_curso",
+    "norma": 11,
+    "auditor_lider": 13,
+    "year": 2025,
+    "trimestre": 4,
+    "created_at": "2026-07-29T03:00:04.962Z",
+    "updated_at": "2026-07-29T03:00:04.962Z",
+    "equipo_auditores": [],
+    "auditados": []
+  }
+},
+{
+  "model": "Aplicacion.hallazgo",
+  "pk": 1,
+  "fields": {
+    "codigo": "HAL-AUD-2025-001-01",
+    "auditoria": 1,
+    "descripcion": "Hallazgo encontrado en auditoría AUD-2025-001. Se detectó una desviación en los procesos.",
+    "tipo": "no_conformidad",
+    "requisito_incumplido": "",
+    "nivel_riesgo": "bajo",
+    "impacto": 1,
+    "probabilidad": 3,
+    "evidencia_objetiva": "Evidencia documentada en el expediente.",
+    "fecha_identificacion": "2026-07-28",
+    "auditado": null,
+    "created_at": "2026-07-29T02:44:52.391Z"
+  }
+},
+{
+  "model": "Aplicacion.hallazgo",
+  "pk": 2,
+  "fields": {
+    "codigo": "HAL-AUD-2025-002-02",
+    "auditoria": 2,
+    "descripcion": "Hallazgo encontrado en auditoría AUD-2025-002. Se detectó una desviación en los procesos.",
+    "tipo": "observacion",
+    "requisito_incumplido": "",
+    "nivel_riesgo": "medio",
+    "impacto": 2,
+    "probabilidad": 4,
+    "evidencia_objetiva": "Evidencia documentada en el expediente.",
+    "fecha_identificacion": "2026-07-28",
+    "auditado": null,
+    "created_at": "2026-07-29T02:44:52.396Z"
+  }
+},
+{
+  "model": "Aplicacion.hallazgo",
+  "pk": 3,
+  "fields": {
+    "codigo": "HAL-AUD-2025-003-03",
+    "auditoria": 3,
+    "descripcion": "Hallazgo encontrado en auditoría AUD-2025-003. Se detectó una desviación en los procesos.",
+    "tipo": "oportunidad_mejora",
+    "requisito_incumplido": "",
+    "nivel_riesgo": "alto",
+    "impacto": 3,
+    "probabilidad": 5,
+    "evidencia_objetiva": "Evidencia documentada en el expediente.",
+    "fecha_identificacion": "2026-07-28",
+    "auditado": null,
+    "created_at": "2026-07-29T02:44:52.403Z"
+  }
+},
+{
+  "model": "Aplicacion.hallazgo",
+  "pk": 4,
+  "fields": {
+    "codigo": "HAL-AUD-2025-004-04",
+    "auditoria": 4,
+    "descripcion": "Hallazgo encontrado en auditoría AUD-2025-004. Se detectó una desviación en los procesos.",
+    "tipo": "no_conformidad",
+    "requisito_incumplido": "",
+    "nivel_riesgo": "bajo",
+    "impacto": 4,
+    "probabilidad": 1,
+    "evidencia_objetiva": "Evidencia documentada en el expediente.",
+    "fecha_identificacion": "2026-07-28",
+    "auditado": null,
+    "created_at": "2026-07-29T02:44:52.409Z"
+  }
+},
+{
+  "model": "Aplicacion.hallazgo",
+  "pk": 5,
+  "fields": {
+    "codigo": "HAL-AUD-2025-005-05",
+    "auditoria": 5,
+    "descripcion": "Hallazgo encontrado en auditoría AUD-2025-005. Se detectó una desviación en los procesos.",
+    "tipo": "observacion",
+    "requisito_incumplido": "",
+    "nivel_riesgo": "medio",
+    "impacto": 5,
+    "probabilidad": 2,
+    "evidencia_objetiva": "Evidencia documentada en el expediente.",
+    "fecha_identificacion": "2026-07-28",
+    "auditado": null,
+    "created_at": "2026-07-29T02:44:52.414Z"
+  }
+},
+{
+  "model": "Aplicacion.hallazgo",
+  "pk": 6,
+  "fields": {
+    "codigo": "HAL-AUD-2025-006-06",
+    "auditoria": 6,
+    "descripcion": "Hallazgo encontrado en auditoría AUD-2025-006. Se detectó una desviación en los procesos.",
+    "tipo": "oportunidad_mejora",
+    "requisito_incumplido": "",
+    "nivel_riesgo": "bajo",
+    "impacto": 1,
+    "probabilidad": 3,
+    "evidencia_objetiva": "Evidencia documentada en el expediente.",
+    "fecha_identificacion": "2026-07-28",
+    "auditado": null,
+    "created_at": "2026-07-29T02:44:52.418Z"
+  }
+},
+{
+  "model": "Aplicacion.hallazgo",
+  "pk": 7,
+  "fields": {
+    "codigo": "HAL-AUD-2025-007-07",
+    "auditoria": 7,
+    "descripcion": "Inconsistencia detectada durante la evaluación de la auditoría AUD-2025-007. Falta de documentación respaldatoria en el procedimiento 7.",
+    "tipo": "no_conformidad",
+    "requisito_incumplido": "Cláusula 10.2 del estándar COBIT-2019",
+    "nivel_riesgo": "medio",
+    "impacto": 2,
+    "probabilidad": 4,
+    "evidencia_objetiva": "Muestra aleatoria de 10 registros donde 3 no presentaron firma de aprobación.",
+    "fecha_identificacion": "2026-07-28",
+    "auditado": 7,
+    "created_at": "2026-07-29T03:00:04.970Z"
+  }
+},
+{
+  "model": "Aplicacion.hallazgo",
+  "pk": 8,
+  "fields": {
+    "codigo": "HAL-AUD-2025-008-08",
+    "auditoria": 8,
+    "descripcion": "Inconsistencia detectada durante la evaluación de la auditoría AUD-2025-008. Falta de documentación respaldatoria en el procedimiento 8.",
+    "tipo": "observacion",
+    "requisito_incumplido": "Cláusula 11.2 del estándar GDPR-COMPLIANCE",
+    "nivel_riesgo": "bajo",
+    "impacto": 1,
+    "probabilidad": 2,
+    "evidencia_objetiva": "Muestra aleatoria de 10 registros donde 3 no presentaron firma de aprobación.",
+    "fecha_identificacion": "2026-07-28",
+    "auditado": 8,
+    "created_at": "2026-07-29T03:00:04.975Z"
+  }
+},
+{
+  "model": "Aplicacion.hallazgo",
+  "pk": 9,
+  "fields": {
+    "codigo": "HAL-AUD-2025-009-09",
+    "auditoria": 9,
+    "descripcion": "Inconsistencia detectada durante la evaluación de la auditoría AUD-2025-009. Falta de documentación respaldatoria en el procedimiento 9.",
+    "tipo": "oportunidad_mejora",
+    "requisito_incumplido": "Cláusula 12.2 del estándar PCI-DSS-v4.0",
+    "nivel_riesgo": "alto",
+    "impacto": 3,
+    "probabilidad": 5,
+    "evidencia_objetiva": "Muestra aleatoria de 10 registros donde 3 no presentaron firma de aprobación.",
+    "fecha_identificacion": "2026-07-28",
+    "auditado": 9,
+    "created_at": "2026-07-29T03:00:04.979Z"
+  }
+},
+{
+  "model": "Aplicacion.hallazgo",
+  "pk": 10,
+  "fields": {
+    "codigo": "HAL-AUD-2025-010-10",
+    "auditoria": 10,
+    "descripcion": "Inconsistencia detectada durante la evaluación de la auditoría AUD-2025-010. Falta de documentación respaldatoria en el procedimiento 10.",
+    "tipo": "no_conformidad",
+    "requisito_incumplido": "Cláusula 13.2 del estándar NIST-CSF-2.0",
+    "nivel_riesgo": "bajo",
+    "impacto": 2,
+    "probabilidad": 1,
+    "evidencia_objetiva": "Muestra aleatoria de 10 registros donde 3 no presentaron firma de aprobación.",
+    "fecha_identificacion": "2026-07-28",
+    "auditado": 10,
+    "created_at": "2026-07-29T03:00:04.982Z"
+  }
+},
+{
+  "model": "Aplicacion.planaccion",
+  "pk": 1,
+  "fields": {
+    "codigo": "PA-HAL-AUD-2025-001-01",
+    "hallazgo": 1,
+    "descripcion": "Plan de acción correctiva para el hallazgo HAL-AUD-2025-001-01.",
+    "actividades": "1. Analizar causa raíz\n2. Implementar acción correctiva\n3. Verificar eficacia",
+    "responsable": 3,
+    "fecha_inicio": "2025-03-01",
+    "fecha_fin": "2025-03-31",
+    "presupuesto": null,
+    "estado": "pendiente",
+    "porcentaje_avance": 0,
+    "fecha_cierre": null,
+    "created_at": "2026-07-29T02:44:52.423Z"
+  }
+},
+{
+  "model": "Aplicacion.planaccion",
+  "pk": 2,
+  "fields": {
+    "codigo": "PA-HAL-AUD-2025-002-02",
+    "hallazgo": 2,
+    "descripcion": "Plan de acción correctiva para el hallazgo HAL-AUD-2025-002-02.",
+    "actividades": "1. Analizar causa raíz\n2. Implementar acción correctiva\n3. Verificar eficacia",
+    "responsable": 3,
+    "fecha_inicio": "2025-03-16",
+    "fecha_fin": "2025-04-15",
+    "presupuesto": null,
+    "estado": "en_progreso",
+    "porcentaje_avance": 25,
+    "fecha_cierre": null,
+    "created_at": "2026-07-29T02:44:52.429Z"
+  }
+},
+{
+  "model": "Aplicacion.planaccion",
+  "pk": 3,
+  "fields": {
+    "codigo": "PA-HAL-AUD-2025-003-03",
+    "hallazgo": 3,
+    "descripcion": "Plan de acción correctiva para el hallazgo HAL-AUD-2025-003-03.",
+    "actividades": "1. Analizar causa raíz\n2. Implementar acción correctiva\n3. Verificar eficacia",
+    "responsable": 3,
+    "fecha_inicio": "2025-03-31",
+    "fecha_fin": "2025-04-30",
+    "presupuesto": null,
+    "estado": "completada",
+    "porcentaje_avance": 50,
+    "fecha_cierre": null,
+    "created_at": "2026-07-29T02:44:52.434Z"
+  }
+},
+{
+  "model": "Aplicacion.planaccion",
+  "pk": 4,
+  "fields": {
+    "codigo": "PA-HAL-AUD-2025-004-04",
+    "hallazgo": 4,
+    "descripcion": "Plan de acción correctiva para el hallazgo HAL-AUD-2025-004-04.",
+    "actividades": "1. Analizar causa raíz\n2. Implementar acción correctiva\n3. Verificar eficacia",
+    "responsable": 3,
+    "fecha_inicio": "2025-04-15",
+    "fecha_fin": "2025-05-15",
+    "presupuesto": null,
+    "estado": "atrasada",
+    "porcentaje_avance": 75,
+    "fecha_cierre": null,
+    "created_at": "2026-07-29T02:44:52.438Z"
+  }
+},
+{
+  "model": "Aplicacion.planaccion",
+  "pk": 5,
+  "fields": {
+    "codigo": "PA-HAL-AUD-2025-005-05",
+    "hallazgo": 5,
+    "descripcion": "Plan de acción correctiva para el hallazgo HAL-AUD-2025-005-05.",
+    "actividades": "1. Analizar causa raíz\n2. Implementar acción correctiva\n3. Verificar eficacia",
+    "responsable": 3,
+    "fecha_inicio": "2025-04-30",
+    "fecha_fin": "2025-05-30",
+    "presupuesto": null,
+    "estado": "pendiente",
+    "porcentaje_avance": 100,
+    "fecha_cierre": null,
+    "created_at": "2026-07-29T02:44:52.442Z"
+  }
+},
+{
+  "model": "Aplicacion.planaccion",
+  "pk": 6,
+  "fields": {
+    "codigo": "PA-HAL-AUD-2025-006-06",
+    "hallazgo": 6,
+    "descripcion": "Plan de acción correctiva y mitigación de causa raíz para el hallazgo HAL-AUD-2025-006-06.",
+    "actividades": "1. Análisis causa raíz (5 Por qués)\n2. Modificación de procedimiento operativo\n3. Capacitación al personal\n4. Auditoría de verificación",
+    "responsable": 6,
+    "fecha_inicio": "2025-05-15",
+    "fecha_fin": "2025-06-14",
+    "presupuesto": "2950.00",
+    "estado": "en_progreso",
+    "porcentaje_avance": 50,
+    "fecha_cierre": null,
+    "created_at": "2026-07-29T03:00:04.989Z"
+  }
+},
+{
+  "model": "Aplicacion.planaccion",
+  "pk": 7,
+  "fields": {
+    "codigo": "PA-HAL-AUD-2025-007-07",
+    "hallazgo": 7,
+    "descripcion": "Plan de acción correctiva y mitigación de causa raíz para el hallazgo HAL-AUD-2025-007-07.",
+    "actividades": "1. Análisis causa raíz (5 Por qués)\n2. Modificación de procedimiento operativo\n3. Capacitación al personal\n4. Auditoría de verificación",
+    "responsable": 7,
+    "fecha_inicio": "2025-05-30",
+    "fecha_fin": "2025-06-29",
+    "presupuesto": "3300.00",
+    "estado": "completada",
+    "porcentaje_avance": 100,
+    "fecha_cierre": "2025-06-29",
+    "created_at": "2026-07-29T03:00:04.993Z"
+  }
+},
+{
+  "model": "Aplicacion.planaccion",
+  "pk": 8,
+  "fields": {
+    "codigo": "PA-HAL-AUD-2025-008-08",
+    "hallazgo": 8,
+    "descripcion": "Plan de acción correctiva y mitigación de causa raíz para el hallazgo HAL-AUD-2025-008-08.",
+    "actividades": "1. Análisis causa raíz (5 Por qués)\n2. Modificación de procedimiento operativo\n3. Capacitación al personal\n4. Auditoría de verificación",
+    "responsable": 8,
+    "fecha_inicio": "2025-06-14",
+    "fecha_fin": "2025-07-14",
+    "presupuesto": "3650.00",
+    "estado": "atrasada",
+    "porcentaje_avance": 15,
+    "fecha_cierre": null,
+    "created_at": "2026-07-29T03:00:04.997Z"
+  }
+},
+{
+  "model": "Aplicacion.planaccion",
+  "pk": 9,
+  "fields": {
+    "codigo": "PA-HAL-AUD-2025-009-09",
+    "hallazgo": 9,
+    "descripcion": "Plan de acción correctiva y mitigación de causa raíz para el hallazgo HAL-AUD-2025-009-09.",
+    "actividades": "1. Análisis causa raíz (5 Por qués)\n2. Modificación de procedimiento operativo\n3. Capacitación al personal\n4. Auditoría de verificación",
+    "responsable": 9,
+    "fecha_inicio": "2025-06-29",
+    "fecha_fin": "2025-07-29",
+    "presupuesto": "4000.00",
+    "estado": "pendiente",
+    "porcentaje_avance": 0,
+    "fecha_cierre": null,
+    "created_at": "2026-07-29T03:00:05.000Z"
+  }
+},
+{
+  "model": "Aplicacion.planaccion",
+  "pk": 10,
+  "fields": {
+    "codigo": "PA-HAL-AUD-2025-010-10",
+    "hallazgo": 10,
+    "descripcion": "Plan de acción correctiva y mitigación de causa raíz para el hallazgo HAL-AUD-2025-010-10.",
+    "actividades": "1. Análisis causa raíz (5 Por qués)\n2. Modificación de procedimiento operativo\n3. Capacitación al personal\n4. Auditoría de verificación",
+    "responsable": 10,
+    "fecha_inicio": "2025-07-14",
+    "fecha_fin": "2025-08-13",
+    "presupuesto": "4350.00",
+    "estado": "en_progreso",
+    "porcentaje_avance": 50,
+    "fecha_cierre": null,
+    "created_at": "2026-07-29T03:00:05.004Z"
+  }
+},
+{
+  "model": "Aplicacion.evidencia",
+  "pk": 1,
+  "fields": {
+    "plan_accion": 1,
+    "hallazgo": 1,
+    "nombre": "Evidencia_Respaldatoria_1.pdf",
+    "descripcion": "Documento firmado y escaneado de verificación para el plan PA-HAL-AUD-2025-001-01.",
+    "archivo": "evidencias/evidencia_1.txt",
+    "fecha_subida": "2026-07-29T03:00:05.008Z",
+    "usuario_subio": 1
+  }
+},
+{
+  "model": "Aplicacion.evidencia",
+  "pk": 2,
+  "fields": {
+    "plan_accion": 2,
+    "hallazgo": 2,
+    "nombre": "Evidencia_Respaldatoria_2.pdf",
+    "descripcion": "Documento firmado y escaneado de verificación para el plan PA-HAL-AUD-2025-002-02.",
+    "archivo": "evidencias/evidencia_2.txt",
+    "fecha_subida": "2026-07-29T03:00:05.016Z",
+    "usuario_subio": 2
+  }
+},
+{
+  "model": "Aplicacion.evidencia",
+  "pk": 3,
+  "fields": {
+    "plan_accion": 3,
+    "hallazgo": 3,
+    "nombre": "Evidencia_Respaldatoria_3.pdf",
+    "descripcion": "Documento firmado y escaneado de verificación para el plan PA-HAL-AUD-2025-003-03.",
+    "archivo": "evidencias/evidencia_3.txt",
+    "fecha_subida": "2026-07-29T03:00:05.023Z",
+    "usuario_subio": 3
+  }
+},
+{
+  "model": "Aplicacion.evidencia",
+  "pk": 4,
+  "fields": {
+    "plan_accion": 4,
+    "hallazgo": 4,
+    "nombre": "Evidencia_Respaldatoria_4.pdf",
+    "descripcion": "Documento firmado y escaneado de verificación para el plan PA-HAL-AUD-2025-004-04.",
+    "archivo": "evidencias/evidencia_4.txt",
+    "fecha_subida": "2026-07-29T03:00:05.030Z",
+    "usuario_subio": 4
+  }
+},
+{
+  "model": "Aplicacion.evidencia",
+  "pk": 5,
+  "fields": {
+    "plan_accion": 5,
+    "hallazgo": 5,
+    "nombre": "Evidencia_Respaldatoria_5.pdf",
+    "descripcion": "Documento firmado y escaneado de verificación para el plan PA-HAL-AUD-2025-005-05.",
+    "archivo": "evidencias/evidencia_5.txt",
+    "fecha_subida": "2026-07-29T03:00:05.037Z",
+    "usuario_subio": 5
+  }
+},
+{
+  "model": "Aplicacion.evidencia",
+  "pk": 6,
+  "fields": {
+    "plan_accion": 6,
+    "hallazgo": 6,
+    "nombre": "Evidencia_Respaldatoria_6.pdf",
+    "descripcion": "Documento firmado y escaneado de verificación para el plan PA-HAL-AUD-2025-006-06.",
+    "archivo": "evidencias/evidencia_6.txt",
+    "fecha_subida": "2026-07-29T03:00:05.044Z",
+    "usuario_subio": 6
+  }
+},
+{
+  "model": "Aplicacion.evidencia",
+  "pk": 7,
+  "fields": {
+    "plan_accion": 7,
+    "hallazgo": 7,
+    "nombre": "Evidencia_Respaldatoria_7.pdf",
+    "descripcion": "Documento firmado y escaneado de verificación para el plan PA-HAL-AUD-2025-007-07.",
+    "archivo": "evidencias/evidencia_7.txt",
+    "fecha_subida": "2026-07-29T03:00:05.051Z",
+    "usuario_subio": 7
+  }
+},
+{
+  "model": "Aplicacion.evidencia",
+  "pk": 8,
+  "fields": {
+    "plan_accion": 8,
+    "hallazgo": 8,
+    "nombre": "Evidencia_Respaldatoria_8.pdf",
+    "descripcion": "Documento firmado y escaneado de verificación para el plan PA-HAL-AUD-2025-008-08.",
+    "archivo": "evidencias/evidencia_8.txt",
+    "fecha_subida": "2026-07-29T03:00:05.057Z",
+    "usuario_subio": 8
+  }
+},
+{
+  "model": "Aplicacion.evidencia",
+  "pk": 9,
+  "fields": {
+    "plan_accion": 9,
+    "hallazgo": 9,
+    "nombre": "Evidencia_Respaldatoria_9.pdf",
+    "descripcion": "Documento firmado y escaneado de verificación para el plan PA-HAL-AUD-2025-009-09.",
+    "archivo": "evidencias/evidencia_9.txt",
+    "fecha_subida": "2026-07-29T03:00:05.064Z",
+    "usuario_subio": 9
+  }
+},
+{
+  "model": "Aplicacion.evidencia",
+  "pk": 10,
+  "fields": {
+    "plan_accion": 10,
+    "hallazgo": 10,
+    "nombre": "Evidencia_Respaldatoria_10.pdf",
+    "descripcion": "Documento firmado y escaneado de verificación para el plan PA-HAL-AUD-2025-010-10.",
+    "archivo": "evidencias/evidencia_10.txt",
+    "fecha_subida": "2026-07-29T03:00:05.073Z",
+    "usuario_subio": 10
+  }
+},
+{
+  "model": "auth.group",
+  "pk": 1,
+  "fields": {
+    "name": "Administrador",
+    "permissions": []
+  }
+},
+{
+  "model": "auth.group",
+  "pk": 2,
+  "fields": {
+    "name": "Auditor",
+    "permissions": []
+  }
+},
+{
+  "model": "auth.group",
+  "pk": 3,
+  "fields": {
+    "name": "Responsable",
+    "permissions": []
+  }
+}
+]

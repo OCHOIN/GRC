@@ -1,0 +1,81 @@
+{% extends 'PlantillaGeneral.html' %}
+{% load static %}
+
+{% block contenido %}
+<div class="row justify-content-center py-4">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-lg border-0 rounded-lg">
+            <div class="card-header bg-dark text-white text-center py-3" style="background-color: #1b2a47 !important;">
+                <h4 class="mb-0 text-white"><i class="fa fa-user-plus"></i> Registro de Usuario - GRC</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="post" id="form-register">
+                    {% csrf_token %}
+                    <div class="form-group mb-3">
+                        <label class="font-weight-bold">Nombre de Usuario *</label>
+                        <input type="text" name="username" class="form-control" placeholder="Ej. juan_perez" required minlength="3">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-md-6 mb-3">
+                            <label class="font-weight-bold">Nombres</label>
+                            <input type="text" name="first_name" class="form-control" placeholder="Juan">
+                        </div>
+                        <div class="form-group col-md-6 mb-3">
+                            <label class="font-weight-bold">Apellidos</label>
+                            <input type="text" name="last_name" class="form-control" placeholder="Pérez">
+                        </div>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="font-weight-bold">Correo Electrónico *</label>
+                        <input type="email" name="email" class="form-control" placeholder="correo@ejemplo.com" required>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="font-weight-bold">Contraseña *</label>
+                        <input type="password" name="password" id="password" class="form-control" placeholder="Mínimo 6 caracteres" required minlength="6">
+                    </div>
+                    <div class="form-group mb-4">
+                        <label class="font-weight-bold">Rol en el Sistema *</label>
+                        <select name="role" class="form-control font-weight-bold" required>
+                            <option value="Responsable">Responsable (Gestión de Planes de Acción)</option>
+                            <option value="Auditor">Auditor (Evaluación y Registro de Hallazgos)</option>
+                            <option value="Administrador">Administrador (Acceso Total)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning btn-block btn-lg font-weight-bold shadow-sm">
+                        <i class="fa fa-check-circle"></i> Crear Cuenta
+                    </button>
+                </form>
+
+                <div class="text-center mt-3 pt-3 border-top">
+                    <p class="mb-1">¿Ya tienes una cuenta?</p>
+                    <a href="{% url 'Aplicacion:login' %}" class="btn btn-link font-weight-bold">
+                        <i class="fa fa-arrow-left"></i> Volver a Iniciar Sesión
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    $(document).ready(function() {
+        $('#form-register').validate({
+            rules: {
+                username: { required: true, minlength: 3 },
+                email: { required: true, email: true },
+                password: { required: true, minlength: 6 }
+            },
+            messages: {
+                username: { required: "Ingresa un usuario válido", minlength: "Mínimo 3 caracteres" },
+                email: { required: "Ingresa tu email", email: "Formato de email inválido" },
+                password: { required: "Ingresa una contraseña", minlength: "Mínimo 6 caracteres" }
+            },
+            errorElement: 'span',
+            errorClass: 'text-danger small mt-1 d-block'
+        });
+    });
+</script>
+{% endblock %}

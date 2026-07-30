@@ -1,0 +1,48 @@
+{% extends 'PlantillaGeneral.html' %}
+{% load static %}
+
+{% block contenido %}
+<div class="row justify-content-center py-4">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-lg border-0 rounded-lg text-center">
+            <div class="card-header bg-dark text-white py-3">
+                <h4 class="mb-0 text-white"><i class="fa fa-qrcode"></i> Código QR de Verificación</h4>
+            </div>
+            <div class="card-body p-4">
+                <div class="p-3 bg-light rounded border mb-3 d-inline-block shadow-sm">
+                    {% if qr_b64 %}
+                    <img src="data:image/png;base64,{{ qr_b64 }}" alt="Código QR" class="img-fluid" style="max-width: 250px;">
+                    {% else %}
+                    <div id="qrcode"></div>
+                    {% endif %}
+                </div>
+
+                <h5 class="font-weight-bold text-dark mb-2">{{ titulo|default:obj }}</h5>
+                <p class="text-muted small mb-3">Escanea este código QR con cualquier dispositivo móvil para verificar la autenticidad y acceder al registro oficial en la Plataforma GRC.</p>
+
+                <div class="alert alert-light border p-2 small text-break mb-3">
+                    <i class="fa fa-link"></i> <strong>URI de Registro:</strong><br>
+                    <code>{{ data_uri }}</code>
+                </div>
+
+                <div class="d-flex justify-content-center">
+                    <a href="javascript:history.back()" class="btn btn-secondary font-weight-bold"><i class="fa fa-arrow-left"></i> Volver</a>
+                    <button onclick="window.print()" class="btn btn-primary font-weight-bold ml-2"><i class="fa fa-print"></i> Imprimir QR</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% if not qr_b64 %}
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+var qr = qrcode(4, 'M');
+qr.addData('{{ data_uri|escapejs }}');
+qr.make();
+document.getElementById('qrcode').innerHTML = qr.createImgTag(6);
+</script>
+{% endif %}
+{% endblock %}

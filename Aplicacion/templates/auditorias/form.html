@@ -1,0 +1,126 @@
+{% extends 'PlantillaGeneral.html' %}
+{% load static %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card shadow border-0 rounded-lg">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0 text-white"><i class="fa fa-pencil-square-o"></i> {{ accion }} Auditoría</h4>
+                <a href="{% url 'Aplicacion:auditorias_lista' %}" class="btn btn-sm btn-outline-light"><i class="fa fa-arrow-left"></i> Volver a la Lista</a>
+            </div>
+            <div class="card-body p-4">
+                <form method="post" id="form-auditoria">
+                    {% csrf_token %}
+                    <div class="form-row">
+                        <div class="form-group col-md-4 mb-3">
+                            <label class="font-weight-bold">Código de Auditoría *</label>
+                            <input type="text" name="codigo" class="form-control" value="{{ obj.codigo|default:'' }}" placeholder="Ej. AUD-2026-001" required>
+                        </div>
+                        <div class="form-group col-md-8 mb-3">
+                            <label class="font-weight-bold">Título de Auditoría *</label>
+                            <input type="text" name="titulo" class="form-control" value="{{ obj.titulo|default:'' }}" placeholder="Ej. Auditoría Interna de Calidad ISO 9001" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-4 mb-3">
+                            <label class="font-weight-bold">Tipo de Auditoría *</label>
+                            <select name="tipo" class="form-control" required>
+                                <option value="interna" {% if obj.tipo == 'interna' %}selected{% endif %}>Interna</option>
+                                <option value="externa" {% if obj.tipo == 'externa' %}selected{% endif %}>Externa</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-4 mb-3">
+                            <label class="font-weight-bold">Estado *</label>
+                            <select name="estado" class="form-control" required>
+                                <option value="planificada" {% if obj.estado == 'planificada' %}selected{% endif %}>Planificada</option>
+                                <option value="en_curso" {% if obj.estado == 'en_curso' %}selected{% endif %}>En Curso</option>
+                                <option value="finalizada" {% if obj.estado == 'finalizada' %}selected{% endif %}>Finalizada</option>
+                                <option value="cancelada" {% if obj.estado == 'cancelada' %}selected{% endif %}>Cancelada</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-4 mb-3">
+                            <label class="font-weight-bold">Normativa Asociada</label>
+                            <select name="norma" class="form-control">
+                                <option value="">--- Seleccionar Normativa ---</option>
+                                {% for n in normativas %}
+                                <option value="{{ n.pk }}" {% if obj.norma_id == n.pk %}selected{% endif %}>{{ n.codigo }} - {{ n.titulo }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-4 mb-3">
+                            <label class="font-weight-bold">Fecha de Inicio *</label>
+                            <input type="date" name="fecha_inicio" id="fecha_inicio" class="form-control" value="{{ obj.fecha_inicio|date:'Y-m-d'|default:'' }}" required>
+                        </div>
+                        <div class="form-group col-md-4 mb-3">
+                            <label class="font-weight-bold">Fecha de Fin *</label>
+                            <input type="date" name="fecha_fin" id="fecha_fin" class="form-control" value="{{ obj.fecha_fin|date:'Y-m-d'|default:'' }}" required>
+                        </div>
+                        <div class="form-group col-md-4 mb-3">
+                            <label class="font-weight-bold">Auditor Líder</label>
+                            <select name="auditor_lider" class="form-control">
+                                <option value="">--- Seleccionar Auditor Líder ---</option>
+                                {% for a in auditores %}
+                                <option value="{{ a.pk }}" {% if obj.auditor_lider_id == a.pk %}selected{% endif %}>{{ a.nombres }} {{ a.apellidos }} ({{ a.especialidad }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="font-weight-bold">Alcance</label>
+                        <textarea name="alcance" class="form-control" rows="3" placeholder="Describe los departamentos, procesos o sedes incluidas">{{ obj.alcance|default:'' }}</textarea>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="font-weight-bold">Objetivo</label>
+                        <textarea name="objetivo" class="form-control" rows="3" placeholder="Describe los objetivos clave de la evaluación">{{ obj.objetivo|default:'' }}</textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-end">
+                        <a href="{% url 'Aplicacion:auditorias_lista' %}" class="btn btn-secondary mr-2 font-weight-bold">Cancelar</a>
+                        <button type="submit" class="btn btn-primary font-weight-bold"><i class="fa fa-save"></i> Guardar Auditoría</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    $('#form-auditoria').validate({
+        rules: {
+            codigo: { required: true, minlength: 3 },
+            titulo: { required: true, minlength: 5 },
+            tipo: { required: true },
+            estado: { required: true },
+            alcance: { minlength: 3 },
+            objetivo: { minlength: 3 },
+            fecha_inicio: { required: true },
+            fecha_fin: { required: true },
+            norma: { number: true },
+            auditor_lider: { number: true }
+        },
+        messages: {
+            codigo: { required: "El código es obligatorio", minlength: "Mínimo 3 caracteres" },
+            titulo: { required: "El título es obligatorio", minlength: "Mínimo 5 caracteres" },
+            tipo: { required: "Selecciona el tipo de auditoría" },
+            estado: { required: "Selecciona el estado" },
+            alcance: { minlength: "Mínimo 3 caracteres" },
+            objetivo: { minlength: "Mínimo 3 caracteres" },
+            fecha_inicio: { required: "Selecciona la fecha de inicio" },
+            fecha_fin: { required: "Selecciona la fecha de fin" }
+        },
+        errorElement: 'span',
+        errorClass: 'text-danger small mt-1 d-block'
+    });
+});
+</script>
+{% endblock %}

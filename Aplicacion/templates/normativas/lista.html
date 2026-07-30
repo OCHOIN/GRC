@@ -1,0 +1,80 @@
+{% extends 'PlantillaGeneral.html' %}
+{% load static %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="font-weight-bold text-dark mb-0"><i class="fa fa-book text-primary"></i> Repositorio de Normativas</h2>
+        <p class="text-muted small mb-0">Leyes, normas ISO, estándares de cumplimiento y políticas organizacionales</p>
+    </div>
+    <div>
+        <a href="{% url 'Aplicacion:normativas_create' %}" class="btn btn-primary btn-sm font-weight-bold"><i class="fa fa-plus"></i> Nueva Normativa</a>
+    </div>
+</div>
+
+<div class="card shadow border-0 rounded-lg">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover table-striped align-middle" id="table-normativas">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>Código</th>
+                        <th>Título</th>
+                        <th>Fecha Emisión</th>
+                        <th>Fecha Vencimiento</th>
+                        <th>Documento</th>
+                        <th>Estado</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for n in normativas %}
+                    <tr>
+                        <td class="font-weight-bold text-primary">{{ n.codigo }}</td>
+                        <td>{{ n.titulo }}</td>
+                        <td>{{ n.fecha_emision|date:"Y-m-d" }}</td>
+                        <td>{{ n.fecha_vencimiento|date:"Y-m-d"|default:"Indefinido" }}</td>
+                        <td>
+                            {% if n.archivo %}
+                            <a href="{{ n.archivo.url }}" class="btn btn-sm btn-outline-info" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                            {% else %}
+                            <span class="text-muted small">Sin archivo</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if n.activa %}
+                            <span class="badge badge-success px-2 py-1">Vigente</span>
+                            {% else %}
+                            <span class="badge badge-secondary px-2 py-1">Inactiva</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            <div class="btn-group btn-group-sm" role="group">
+                                <a href="{% url 'Aplicacion:normativas_update' n.pk %}" class="btn btn-warning" title="Editar"><i class="fa fa-pencil"></i></a>
+                                <a href="{% url 'Aplicacion:generar_qr' 'normativa' n.pk %}" class="btn btn-dark" title="Generar QR"><i class="fa fa-qrcode"></i></a>
+                                <a href="javascript:void(0);" class="btn btn-danger" onclick="confirmarEliminacion('{% url 'Aplicacion:normativas_delete' n.pk %}', '¿Eliminar la normativa {{ n.codigo }}?')" title="Eliminar"><i class="fa fa-trash"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">No hay normativas registradas.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    $('#table-normativas').DataTable({
+        language: { url: 'https://cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json' },
+        pageLength: 10
+    });
+});
+</script>
+{% endblock %}

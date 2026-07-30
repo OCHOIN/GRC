@@ -1,0 +1,125 @@
+{% extends 'PlantillaGeneral.html' %}
+{% load static %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="card shadow border-0 rounded-lg">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0 text-white"><i class="fa fa-tasks"></i> {{ accion }} Plan de Acción</h4>
+                <a href="{% url 'Aplicacion:planes_lista' %}" class="btn btn-sm btn-outline-light"><i class="fa fa-arrow-left"></i> Volver</a>
+            </div>
+            <div class="card-body p-4">
+                <form method="post" id="form-plan">
+                    {% csrf_token %}
+                    <div class="form-row">
+                        <div class="form-group col-md-4 mb-3">
+                            <label class="font-weight-bold">Código del Plan *</label>
+                            <input type="text" name="codigo" class="form-control" value="{{ obj.codigo|default:'' }}" placeholder="Ej. PA-HAL-001" required>
+                        </div>
+                        <div class="form-group col-md-4 mb-3">
+                            <label class="font-weight-bold">Hallazgo Asociado *</label>
+                            <select name="hallazgo" class="form-control" required>
+                                <option value="">--- Seleccionar Hallazgo ---</option>
+                                {% for h in hallazgos %}
+                                <option value="{{ h.pk }}" {% if obj.hallazgo_id == h.pk %}selected{% endif %}>{{ h.codigo }} - {{ h.get_tipo_display }} (Riesgo: {{ h.nivel_riesgo|upper }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group col-md-4 mb-3">
+                            <label class="font-weight-bold">Usuario Responsable</label>
+                            <select name="responsable" class="form-control">
+                                <option value="">--- Seleccionar Responsable ---</option>
+                                {% for u in usuarios %}
+                                <option value="{{ u.pk }}" {% if obj.responsable_id == u.pk %}selected{% endif %}>{{ u.username }} ({{ u.email|default:"Sin email" }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="font-weight-bold">Descripción de la Acción Correctiva *</label>
+                        <textarea name="descripcion" class="form-control" rows="3" placeholder="Detalla la acción correctiva a implementar..." required>{{ obj.descripcion|default:'' }}</textarea>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="font-weight-bold">Actividades y Cronograma de Ejecución</label>
+                        <textarea name="actividades" class="form-control" rows="3" placeholder="1. Causa raíz&#10;2. Implementación&#10;3. Verificación de eficacia">{{ obj.actividades|default:'' }}</textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-3 mb-3">
+                            <label class="font-weight-bold">Fecha de Inicio *</label>
+                            <input type="date" name="fecha_inicio" class="form-control" value="{{ obj.fecha_inicio|date:'Y-m-d'|default:'' }}" required>
+                        </div>
+                        <div class="form-group col-md-3 mb-3">
+                            <label class="font-weight-bold">Fecha de Fin / Entrega *</label>
+                            <input type="date" name="fecha_fin" class="form-control" value="{{ obj.fecha_fin|date:'Y-m-d'|default:'' }}" required>
+                        </div>
+                        <div class="form-group col-md-3 mb-3">
+                            <label class="font-weight-bold">Presupuesto ($ USD)</label>
+                            <input type="number" step="0.01" name="presupuesto" class="form-control" value="{{ obj.presupuesto|default:'' }}" placeholder="Ej. 1500.00">
+                        </div>
+                        <div class="form-group col-md-3 mb-3">
+                            <label class="font-weight-bold">% Porcentaje Avance</label>
+                            <input type="number" name="porcentaje_avance" class="form-control font-weight-bold text-primary" min="0" max="100" value="{{ obj.porcentaje_avance|default:'0' }}">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-4 mb-4">
+                            <label class="font-weight-bold">Estado del Plan</label>
+                            <select name="estado" class="form-control font-weight-bold">
+                                <option value="pendiente" {% if obj.estado == 'pendiente' %}selected{% endif %}>Pendiente</option>
+                                <option value="en_progreso" {% if obj.estado == 'en_progreso' %}selected{% endif %}>En Progreso</option>
+                                <option value="completada" {% if obj.estado == 'completada' %}selected{% endif %}>Completada</option>
+                                <option value="atrasada" {% if obj.estado == 'atrasada' %}selected{% endif %}>Atrasada</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end">
+                        <a href="{% url 'Aplicacion:planes_lista' %}" class="btn btn-secondary mr-2 font-weight-bold">Cancelar</a>
+                        <button type="submit" class="btn btn-primary font-weight-bold"><i class="fa fa-save"></i> Guardar Plan de Acción</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    $('#form-plan').validate({
+        rules: {
+            codigo: { required: true },
+            hallazgo: { required: true },
+            responsable: { required: true },
+            descripcion: { required: true, minlength: 5 },
+            actividades: { minlength: 5 },
+            fecha_inicio: { required: true },
+            fecha_fin: { required: true },
+            presupuesto: { number: true, min: 0 },
+            porcentaje_avance: { number: true, range: [0, 100] },
+            estado: { required: true }
+        },
+        messages: {
+            codigo: { required: "El código del plan es obligatorio" },
+            hallazgo: { required: "Selecciona el hallazgo asociado" },
+            responsable: { required: "Selecciona el usuario responsable" },
+            descripcion: { required: "La descripción es obligatoria", minlength: "Mínimo 5 caracteres" },
+            actividades: { minlength: "Mínimo 5 caracteres" },
+            fecha_inicio: { required: "Selecciona la fecha de inicio" },
+            fecha_fin: { required: "Selecciona la fecha de fin" },
+            presupuesto: { number: "Ingresa un valor numérico válido", min: "El valor no puede ser negativo" },
+            porcentaje_avance: { number: "Ingresa un número", range: "Valor entre 0 y 100" },
+            estado: { required: "Selecciona el estado del plan" }
+        },
+        errorElement: 'span',
+        errorClass: 'text-danger small mt-1 d-block'
+    });
+});
+</script>
+{% endblock %}

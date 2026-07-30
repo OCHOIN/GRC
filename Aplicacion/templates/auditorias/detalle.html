@@ -1,0 +1,147 @@
+{% extends 'PlantillaGeneral.html' %}
+{% load static %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-lg-11">
+        <div class="card shadow border-0 rounded-lg mb-4">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0 text-white"><i class="fa fa-info-circle"></i> Detalle de Auditoría: {{ obj.codigo }}</h4>
+                <div>
+                    <a href="{% url 'Aplicacion:generar_qr' 'auditoria' obj.pk %}" class="btn btn-sm btn-light font-weight-bold mr-1"><i class="fa fa-qrcode"></i> QR Code</a>
+
+                    <a href="{% url 'Aplicacion:auditorias_lista' %}" class="btn btn-sm btn-outline-light"><i class="fa fa-arrow-left"></i> Volver</a>
+                </div>
+            </div>
+            <div class="card-body p-4">
+                <div class="row mb-3">
+                    <div class="col-md-6 mb-2">
+                        <label class="font-weight-bold text-muted d-block">Título:</label>
+                        <h5 class="font-weight-bold text-dark">{{ obj.titulo }}</h5>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <label class="font-weight-bold text-muted d-block">Tipo:</label>
+                        <span class="badge badge-{% if obj.tipo == 'interna' %}success{% else %}info{% endif %} p-2 font-weight-bold">
+                            {{ obj.get_tipo_display }}
+                        </span>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <label class="font-weight-bold text-muted d-block">Estado:</label>
+                        <span class="badge badge-{% if obj.estado == 'finalizada' %}success{% elif obj.estado == 'en_curso' %}info{% elif obj.estado == 'planificada' %}warning{% else %}danger{% endif %} p-2 font-weight-bold">
+                            {{ obj.get_estado_display }}
+                        </span>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="row mb-3">
+                    <div class="col-md-4 mb-2">
+                        <label class="font-weight-bold text-muted d-block"><i class="fa fa-calendar"></i> Fecha de Inicio:</label>
+                        <span>{{ obj.fecha_inicio|date:"d/m/Y" }}</span>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <label class="font-weight-bold text-muted d-block"><i class="fa fa-calendar-check-o"></i> Fecha de Fin:</label>
+                        <span>{{ obj.fecha_fin|date:"d/m/Y" }}</span>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <label class="font-weight-bold text-muted d-block"><i class="fa fa-user-secret"></i> Auditor Líder:</label>
+                        <span>{{ obj.auditor_lider|default:"No asignado" }}</span>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6 mb-2">
+                        <label class="font-weight-bold text-muted d-block"><i class="fa fa-book"></i> Normativa Asociada:</label>
+                        <span>{{ obj.norma|default:"Sin normativa asociada" }}</span>
+                    </div>
+                    <div class="col-md-6 mb-2">
+                        <label class="font-weight-bold text-muted d-block"><i class="fa fa-clock-o"></i> Período:</label>
+                        <span>Año {{ obj.year }} - Trimestre Q{{ obj.trimestre }}</span>
+                    </div>
+                </div>
+
+                {% if obj.alcance %}
+                <div class="mb-3">
+                    <label class="font-weight-bold text-muted d-block">Alcance:</label>
+                    <p class="p-3 bg-light rounded border">{{ obj.alcance }}</p>
+                </div>
+                {% endif %}
+
+                {% if obj.objetivo %}
+                <div class="mb-3">
+                    <label class="font-weight-bold text-muted d-block">Objetivo:</label>
+                    <p class="p-3 bg-light rounded border">{{ obj.objetivo }}</p>
+                </div>
+                {% endif %}
+
+                <hr class="my-4">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="font-weight-bold mb-0 text-dark"><i class="fa fa-exclamation-triangle text-warning"></i> Hallazgos de la Auditoría</h5>
+                    <a href="{% url 'Aplicacion:hallazgos_create' %}" class="btn btn-sm btn-outline-primary"><i class="fa fa-plus"></i> Registrar Hallazgo</a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover" id="table-hallazgos-detail">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Código</th>
+                                <th>Tipo</th>
+                                <th>Descripción</th>
+                                <th>Nivel de Riesgo</th>
+                                <th>Impacto</th>
+                                <th>Probabilidad</th>
+                                <th class="text-center">QR</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for h in hallazgos_filtrados %}
+                            <tr>
+                                <td class="font-weight-bold">{{ h.codigo }}</td>
+                                <td>{{ h.get_tipo_display }}</td>
+                                <td>{{ h.descripcion|truncatechars:60 }}</td>
+                                <td>
+                                    <span class="badge badge-{% if h.nivel_riesgo == 'critico' %}danger{% elif h.nivel_riesgo == 'alto' %}warning{% elif h.nivel_riesgo == 'medio' %}info{% else %}success{% endif %} p-2">
+                                        {{ h.nivel_riesgo|upper }}
+                                    </span>
+                                </td>
+                                <td>{{ h.impacto }} / 5</td>
+                                <td>{{ h.probabilidad }} / 5</td>
+                                <td class="text-center">
+                                    <a href="{% url 'Aplicacion:generar_qr' 'hallazgo' h.pk %}" class="btn btn-sm btn-dark"><i class="fa fa-qrcode"></i></a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="7" class="text-center text-muted py-3">No hay hallazgos registrados para esta auditoría.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-4 pt-3 border-top d-flex justify-content-between">
+                    <a href="{% url 'Aplicacion:auditorias_lista' %}" class="btn btn-secondary font-weight-bold"><i class="fa fa-arrow-left"></i> Volver</a>
+                    <div>
+                        <a href="{% url 'Aplicacion:auditorias_update' obj.pk %}" class="btn btn-warning font-weight-bold"><i class="fa fa-pencil"></i> Editar Auditoría</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    $('#table-hallazgos-detail').DataTable({
+        language: { url: 'https://cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json' },
+        paging: false,
+        searching: false,
+        info: false
+    });
+});
+</script>
+{% endblock %}

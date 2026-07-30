@@ -1,0 +1,79 @@
+{% extends 'PlantillaGeneral.html' %}
+{% load static %}
+{% block contenido %}
+<!-- Hero / Slider Area -->
+<div class="slider-area">
+    <div class="single-slider" style="background-image: url('{% static 'img/slider/slider-bg.jpg' %}')">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8 col-xl-6">
+                    <div class="hero-content">
+                        <div class="title">
+                            <h1>Plataforma GRC</h1>
+                            <h2>Auditoría y Cumplimiento Normativo</h2>
+                        </div>
+                        <div class="description">
+                           <p>Gestione auditorías internas y externas, controle hallazgos, administre planes de acción y garantice el cumplimiento normativo de su organización con nuestra plataforma integral.</p> 
+                        </div> 
+                        {% if user.is_authenticated %}
+                        <a href="{% url 'Aplicacion:dashboard' %}">Ir al Dashboard</a>
+                        {% else %}
+                        <a href="{% url 'Aplicacion:login' %}">Iniciar Sesión</a>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-md-4 col-xl-6">
+                    <div class="hero-img img-full mt-30" data-wow-duration="1.5s" style="visibility: visible; animation-duration: 1.5s; animation-name: fadeInUp;">
+                        <img src="https://img.magnific.com/fotos-premium/abogado-negocios-profesional-cedar-hills_811902-3654.jpg?semt=ais_hybrid&w=740&q=80" alt="" height="600" width="100" >
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Feature Area -->
+<div class="feature-area pt-95 pb-90">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-4">
+                <div class="section-title feature-section-title">
+                    <h2>¿Por qué <br> <span>elegirnos</span>?</h2>
+                    <p>Plataforma integral para la gestión de auditorías, riesgos y cumplimiento normativo, diseñada para optimizar los procesos de control interno.</p>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="single-feature">
+                            <h2>Gestión Integral</h2>
+                            <p>Administre auditorías internas y externas, normativas, hallazgos y planes de acción desde un solo lugar.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="single-feature">
+                            <h2>Matriz de Riesgos</h2>
+                            <p>Visualice y gestione riesgos mediante nuestra matriz de impacto vs probabilidad con funcionalidad drag & drop.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="single-feature">
+                            <h2>Reportes y Dashboards</h2>
+                            <p>Genere reportes filtrables, exporte a CSV y visualice dashboards con mapas de calor y gráficos estadísticos.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="single-feature">
+                            <h2>Cumplimiento Normativo</h2>
+                            <p>Asegure el cumplimiento de normativas ISO, SOX y estándares regulatorios aplicables a su organización.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}

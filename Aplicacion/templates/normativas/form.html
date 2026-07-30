@@ -1,0 +1,90 @@
+{% extends 'PlantillaGeneral.html' %}
+{% load static %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow border-0 rounded-lg">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0 text-white"><i class="fa fa-book"></i> {{ accion }} Normativa</h4>
+                <a href="{% url 'Aplicacion:normativas_lista' %}" class="btn btn-sm btn-outline-light"><i class="fa fa-arrow-left"></i> Volver</a>
+            </div>
+            <div class="card-body p-4">
+                <form method="post" enctype="multipart/form-data" id="form-normativa">
+                    {% csrf_token %}
+                    <div class="form-row">
+                        <div class="form-group col-md-4 mb-3">
+                            <label class="font-weight-bold">Código de la Norma *</label>
+                            <input type="text" name="codigo" class="form-control" value="{{ obj.codigo|default:'' }}" placeholder="Ej. ISO-9001-2015" required>
+                        </div>
+                        <div class="form-group col-md-8 mb-3">
+                            <label class="font-weight-bold">Título o Nombre de la Norma *</label>
+                            <input type="text" name="titulo" class="form-control" value="{{ obj.titulo|default:'' }}" placeholder="Ej. Sistema de Gestión de la Calidad" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-5 mb-3">
+                            <label class="font-weight-bold">Fecha de Emisión *</label>
+                            <input type="date" name="fecha_emision" class="form-control" value="{{ obj.fecha_emision|date:'Y-m-d'|default:'' }}" required>
+                        </div>
+                        <div class="form-group col-md-5 mb-3">
+                            <label class="font-weight-bold">Fecha de Vencimiento</label>
+                            <input type="date" name="fecha_vencimiento" class="form-control" value="{{ obj.fecha_vencimiento|date:'Y-m-d'|default:'' }}">
+                        </div>
+                        <div class="form-group col-md-2 mb-3 d-flex align-items-end">
+                            <div class="custom-control custom-checkbox mb-2">
+                                <input type="checkbox" name="activa" class="custom-control-input" id="activa" {% if obj.activa or not obj %}checked{% endif %}>
+                                <label class="custom-control-label font-weight-bold" for="activa">Vigente</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="font-weight-bold">Descripción / Objeto de la Norma</label>
+                        <textarea name="descripcion" class="form-control" rows="3" placeholder="Resumen del alcance y requisitos obligatorios de la norma">{{ obj.descripcion|default:'' }}</textarea>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="font-weight-bold">Archivo Adjunto PDF / Documento</label>
+                        <input type="file" name="archivo" class="form-control-file border p-2 rounded">
+                        {% if obj.archivo %}
+                        <small class="text-muted d-block mt-1">Archivo actual: <a href="{{ obj.archivo.url }}" target="_blank">{{ obj.archivo.name }}</a></small>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-flex justify-content-end">
+                        <a href="{% url 'Aplicacion:normativas_lista' %}" class="btn btn-secondary mr-2 font-weight-bold">Cancelar</a>
+                        <button type="submit" class="btn btn-primary font-weight-bold"><i class="fa fa-save"></i> Guardar Normativa</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    $('#form-normativa').validate({
+        rules: {
+            codigo: { required: true, minlength: 2 },
+            titulo: { required: true, minlength: 5 },
+            fecha_emision: { required: true },
+            fecha_vencimiento: { date: true },
+            descripcion: { minlength: 5 }
+        },
+        messages: {
+            codigo: { required: "El código es obligatorio", minlength: "Mínimo 2 caracteres" },
+            titulo: { required: "El título es obligatorio", minlength: "Mínimo 5 caracteres" },
+            fecha_emision: { required: "Selecciona la fecha de emisión" },
+            fecha_vencimiento: { date: "Ingresa una fecha válida" },
+            descripcion: { minlength: "Mínimo 5 caracteres" }
+        },
+        errorElement: 'span',
+        errorClass: 'text-danger small mt-1 d-block'
+    });
+});
+</script>
+{% endblock %}

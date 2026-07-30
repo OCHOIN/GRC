@@ -1,0 +1,90 @@
+{% extends 'PlantillaGeneral.html' %}
+{% load static %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow border-0 rounded-lg">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0 text-white"><i class="fa fa-user-plus"></i> {{ accion }} Auditor</h4>
+                <a href="{% url 'Aplicacion:auditores_lista' %}" class="btn btn-sm btn-outline-light"><i class="fa fa-arrow-left"></i> Volver</a>
+            </div>
+            <div class="card-body p-4">
+                <form method="post" id="form-auditor">
+                    {% csrf_token %}
+                    <div class="form-row">
+                        <div class="form-group col-md-6 mb-3">
+                            <label class="font-weight-bold">Nombres *</label>
+                            <input type="text" name="nombres" class="form-control" value="{{ obj.nombres|default:'' }}" placeholder="Ej. Carlos Eduardo" required>
+                        </div>
+                        <div class="form-group col-md-6 mb-3">
+                            <label class="font-weight-bold">Apellidos *</label>
+                            <input type="text" name="apellidos" class="form-control" value="{{ obj.apellidos|default:'' }}" placeholder="Ej. Mendoza Morales" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6 mb-3">
+                            <label class="font-weight-bold">Correo Electrónico *</label>
+                            <input type="email" name="email" class="form-control" value="{{ obj.email|default:'' }}" placeholder="carlos@ejemplo.com" required>
+                        </div>
+                        <div class="form-group col-md-6 mb-3">
+                            <label class="font-weight-bold">Teléfono de Contacto</label>
+                            <input type="text" name="telefono" class="form-control" value="{{ obj.telefono|default:'' }}" placeholder="+593 999 999 999">
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="font-weight-bold">Especialidad Principal</label>
+                        <input type="text" name="especialidad" class="form-control" value="{{ obj.especialidad|default:'' }}" placeholder="Ej. Calidad ISO 9001, Seguridad ISO 27001">
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="font-weight-bold">Certificaciones y Calificaciones</label>
+                        <textarea name="certificaciones" class="form-control" rows="3" placeholder="Detalla las certificaciones internacionales o cursos aprobados">{{ obj.certificaciones|default:'' }}</textarea>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" name="activo" class="custom-control-input" id="activo" {% if obj.activo or not obj %}checked{% endif %}>
+                            <label class="custom-control-label font-weight-bold" for="activo">Auditor Activo para Asignaciones</label>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end">
+                        <a href="{% url 'Aplicacion:auditores_lista' %}" class="btn btn-secondary mr-2 font-weight-bold">Cancelar</a>
+                        <button type="submit" class="btn btn-primary font-weight-bold"><i class="fa fa-save"></i> Guardar Auditor</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    $('#form-auditor').validate({
+        rules: {
+            nombres: { required: true, minlength: 2 },
+            apellidos: { required: true, minlength: 2 },
+            email: { required: true, email: true },
+            telefono: { minlength: 7, digits: true },
+            especialidad: { minlength: 3 },
+            certificaciones: { minlength: 3 }
+        },
+        messages: {
+            nombres: { required: "Ingresa los nombres", minlength: "Mínimo 2 caracteres" },
+            apellidos: { required: "Ingresa los apellidos", minlength: "Mínimo 2 caracteres" },
+            email: { required: "Ingresa el email", email: "Email inválido" },
+            telefono: { minlength: "Mínimo 7 dígitos", digits: "Solo números" },
+            especialidad: { minlength: "Mínimo 3 caracteres" },
+            certificaciones: { minlength: "Mínimo 3 caracteres" }
+        },
+        errorElement: 'span',
+        errorClass: 'text-danger small mt-1 d-block'
+    });
+});
+</script>
+{% endblock %}

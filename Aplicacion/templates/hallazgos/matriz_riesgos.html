@@ -1,0 +1,144 @@
+{% extends 'PlantillaGeneral.html' %}
+{% load static %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="font-weight-bold text-dark mb-0"><i class="fa fa-th text-danger"></i> Matriz de Riesgos Drag & Drop (jQuery UI)</h2>
+        <p class="text-muted small mb-0">Arrastre y suelte las tarjetas de los hallazgos entre las celdas para reclasificar automáticamente su impacto y probabilidad</p>
+    </div>
+    <div>
+        <a href="{% url 'Aplicacion:hallazgos_lista' %}" class="btn btn-outline-secondary btn-sm font-weight-bold mr-2"><i class="fa fa-list"></i> Lista de Hallazgos</a>
+        <a href="{% url 'Aplicacion:hallazgos_create' %}" class="btn btn-primary btn-sm font-weight-bold"><i class="fa fa-plus"></i> Nuevo Hallazgo</a>
+    </div>
+</div>
+
+<div class="card shadow border-0 rounded-lg">
+    <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="small text-muted"><i class="fa fa-hand-o-up"></i> Haz clic y arrastra cualquier hallazgo a una nueva celda de la matriz:</span>
+            <div class="d-flex">
+                <span class="badge badge-success px-2 py-1 mr-2"><i class="fa fa-circle"></i> Bajo (1 - 5)</span>
+                <span class="badge badge-warning px-2 py-1 mr-2"><i class="fa fa-circle"></i> Medio (6 - 11)</span>
+                <span class="badge badge-orange px-2 py-1 mr-2 text-white" style="background-color: #fd7e14;"><i class="fa fa-circle"></i> Alto (12 - 19)</span>
+                <span class="badge badge-danger px-2 py-1"><i class="fa fa-circle"></i> Crítico (20 - 25)</span>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered text-center align-middle" id="matriz-grid" style="min-width:750px">
+                <thead class="thead-dark">
+                    <tr>
+                        <th style="width: 15%;">Impacto \ Probabilidad</th>
+                        <th>1 (Muy Baja)</th>
+                        <th>2 (Baja)</th>
+                        <th>3 (Media)</th>
+                        <th>4 (Alta)</th>
+                        <th>5 (Muy Alta)</th>
+                    </tr>
+                </thead>
+                <tbody id="matrizBody">
+                    {% for i in "54321" %}
+                    <tr>
+                        <th class="bg-light align-middle font-weight-bold">
+                            {% if i == "5" %}5 (Crítico)
+                            {% elif i == "4" %}4 (Mayor)
+                            {% elif i == "3" %}3 (Moderado)
+                            {% elif i == "2" %}2 (Menor)
+                            {% else %}1 (Insignificante){% endif %}
+                        </th>
+                        {% for j in "12345" %}
+                        <td class="drop-cell align-middle p-2" data-impacto="{{ i }}" data-probabilidad="{{ j }}" style="min-height:90px; height: 90px; width:16%; vertical-align: top !important;">
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function cargarMatriz() {
+    $.getJSON('{% url "Aplicacion:matriz_riesgos_api" %}', function(data) {
+        $('.drop-cell').empty();
+        
+        data.forEach(function(h) {
+            var cell = $('.drop-cell[data-impacto="' + h.impacto + '"][data-probabilidad="' + h.probabilidad + '"]');
+            var badgeClass = 'badge-success';
+            if (h.nivel_riesgo === 'critico') badgeClass = 'badge-danger';
+            else if (h.nivel_riesgo === 'alto') badgeClass = 'badge-warning';
+            else if (h.nivel_riesgo === 'medio') badgeClass = 'badge-info';
+
+            var badge = '<div class="risk-item badge ' + badgeClass + ' p-2 m-1 text-truncate shadow-sm d-block" style="cursor:grab; font-size:12px;" data-id="' + h.id + '" title="' + h.descripcion + '">' +
+                        '<i class="fa fa-arrows"></i> <strong>' + h.codigo + '</strong>' +
+                        '</div>';
+            cell.append(badge);
+        });
+
+        // Initialize jQuery UI Draggable and Droppable
+        $('.risk-item').draggable({
+            containment: '#matriz-grid',
+            scroll: false,
+            revert: 'invalid',
+            helper: 'clone',
+            zIndex: 1000,
+            opacity: 0.85
+        });
+
+        $('.drop-cell').droppable({
+            accept: '.risk-item',
+            hoverClass: 'bg-light-yellow',
+            drop: function(ev, ui) {
+                var item = ui.draggable;
+                var id = item.data('id');
+                var impacto = $(this).data('impacto');
+                var probabilidad = $(this).data('probabilidad');
+
+                $.ajax({
+                    url: '{% url "Aplicacion:matriz_riesgos_api" %}',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({ id: id, impacto: impacto, probabilidad: probabilidad }),
+                    headers: { 'X-CSRFToken': '{{ csrf_token }}' },
+                    success: function(r) {
+                        cargarMatriz();
+                    },
+                    error: function(xhr) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error de Actualización',
+                            text: 'No se pudo actualizar el riesgo: ' + xhr.responseText
+                        });
+                    }
+                });
+            }
+        });
+    });
+}
+
+$(document).ready(function() {
+    // Style cell backgrounds according to risk level score
+    $('.drop-cell').each(function() {
+        var imp = parseInt($(this).data('impacto'));
+        var prob = parseInt($(this).data('probabilidad'));
+        var score = imp * prob;
+
+        if (score >= 20) {
+            $(this).css('background-color', '#f8d7da');
+        } else if (score >= 12) {
+            $(this).css('background-color', '#ffe8d6');
+        } else if (score >= 6) {
+            $(this).css('background-color', '#fff3cd');
+        } else {
+            $(this).css('background-color', '#d4edda');
+        }
+    });
+
+    cargarMatriz();
+});
+</script>
+{% endblock %}

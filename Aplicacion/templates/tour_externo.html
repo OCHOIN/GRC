@@ -1,0 +1,88 @@
+{% extends 'PlantillaGeneral.html' %}
+{% load static %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card shadow border-0 rounded-lg mb-4">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0 text-white"><i class="fa fa-compass text-info"></i> Tour Guiado Driver.js - Auditoría Externa: {{ auditoria.codigo }}</h4>
+                <a href="{% url 'Aplicacion:auditorias_detail' auditoria.pk %}" class="btn btn-sm btn-outline-light"><i class="fa fa-arrow-left"></i> Volver a Auditoría</a>
+            </div>
+            <div class="card-body p-4">
+                <div class="alert alert-info d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <i class="fa fa-info-circle fa-lg mr-2"></i> Este recorrido guiado está diseñado para auditores externos y evaluadores de certificación.
+                    </div>
+                    <button id="startTour" class="btn btn-info font-weight-bold btn-sm"><i class="fa fa-play-circle"></i> Iniciar Recorrido Guiado</button>
+                </div>
+
+                <div id="step1" class="p-3 mb-4 border rounded bg-white shadow-sm">
+                    <h5 class="font-weight-bold text-primary"><i class="fa fa-bullseye"></i> Paso 1: Alcance de la Auditoría</h5>
+                    <p class="mb-0 text-dark">{{ auditoria.alcance|default:"Alcance general en todas las dependencias organizacionales." }}</p>
+                </div>
+
+                <div id="step2" class="p-3 mb-4 border rounded bg-white shadow-sm">
+                    <h5 class="font-weight-bold text-primary"><i class="fa fa-flag"></i> Paso 2: Objetivo</h5>
+                    <p class="mb-0 text-dark">{{ auditoria.objetivo|default:"Verificar el cumplimiento efectivo de los procesos respecto a la normativa vigente." }}</p>
+                </div>
+
+                <div id="step3" class="p-3 mb-4 border rounded bg-white shadow-sm">
+                    <h5 class="font-weight-bold text-primary"><i class="fa fa-book"></i> Paso 3: Normativa Evaluada</h5>
+                    <p class="mb-0 text-dark"><strong>Norma:</strong> {{ auditoria.norma|default:"Evaluación general de procesos internos" }}</p>
+                </div>
+
+                <div id="step4" class="p-3 mb-4 border rounded bg-white shadow-sm">
+                    <h5 class="font-weight-bold text-primary"><i class="fa fa-exclamation-triangle text-warning"></i> Paso 4: Hallazgos Registrados</h5>
+                    <ul class="mb-0 pl-3">
+                        {% for h in auditoria.hallazgos.all %}
+                        <li><strong>{{ h.codigo }}</strong> [{{ h.get_tipo_display }}] - {{ h.descripcion|truncatechars:90 }} (Riesgo: {{ h.nivel_riesgo|upper }})</li>
+                        {% empty %}
+                        <li class="text-muted">No se registran hallazgos en este expediente.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div id="step5" class="p-3 mb-4 border rounded bg-white shadow-sm">
+                    <h5 class="font-weight-bold text-primary"><i class="fa fa-users"></i> Paso 5: Equipo Auditor Asignado</h5>
+                    <p class="mb-1"><strong>Auditor Líder:</strong> {{ auditoria.auditor_lider|default:"Sin asignar" }}</p>
+                    <p class="mb-0"><strong>Equipo Auditor:</strong> 
+                        {% for a in auditoria.equipo_auditores.all %}
+                        <span class="badge badge-light border">{{ a.nombres }} {{ a.apellidos }}</span>
+                        {% empty %}
+                        <span class="text-muted">No se agregaron miembros secundarios.</span>
+                        {% endfor %}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    function runTour() {
+        if (typeof driver !== 'undefined' && driver.js) {
+            const driverObj = driver.js.driver({
+                showProgress: true,
+                nextBtnText: 'Siguiente →',
+                prevBtnText: '← Anterior',
+                doneBtnText: 'Finalizar',
+                steps: [
+                    { element: '#step1', popover: { title: 'Paso 1: Alcance', description: 'Revisión del alcance definido para la auditoría externa.' } },
+                    { element: '#step2', popover: { title: 'Paso 2: Objetivo', description: 'Revisión del objetivo primordial de la evaluación.' } },
+                    { element: '#step3', popover: { title: 'Paso 3: Normativa', description: 'Estándar normativo evaluado durante el proceso.' } },
+                    { element: '#step4', popover: { title: 'Paso 4: Hallazgos', description: 'Desviaciones y no conformidades registradas.' } },
+                    { element: '#step5', popover: { title: 'Paso 5: Equipo Auditor', description: 'Personal responsable de la ejecución.' } }
+                ]
+            });
+            driverObj.drive();
+        }
+    }
+
+    document.getElementById('startTour').addEventListener('click', runTour);
+});
+</script>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends 'PlantillaGeneral.html' %}
+{% load static %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="font-weight-bold text-dark mb-0"><i class="fa fa-folder-open text-primary"></i> Repositorio de Evidencias</h2>
+        <p class="text-muted small mb-0">Carga y gestión de archivos comprobatorios para hallazgos y planes de acción</p>
+    </div>
+    <div>
+        <a href="{% url 'Aplicacion:evidencias_create' %}" class="btn btn-primary btn-sm font-weight-bold"><i class="fa fa-upload"></i> Subir Evidencia</a>
+    </div>
+</div>
+
+<div class="card shadow border-0 rounded-lg">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover table-striped align-middle" id="table-evidencias">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Hallazgo</th>
+                        <th>Plan de Acción</th>
+                        <th>Subido por</th>
+                        <th>Fecha de Carga</th>
+                        <th>Archivo</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for e in evidencias %}
+                    <tr>
+                        <td class="font-weight-bold text-dark">{{ e.nombre }}</td>
+                        <td>{{ e.descripcion|truncatechars:40|default:"Sin descripción" }}</td>
+                        <td>
+                            {% if e.hallazgo %}
+                            <span class="badge badge-warning text-dark px-2 py-1"><i class="fa fa-exclamation-triangle"></i> {{ e.hallazgo.codigo }}</span>
+                            {% else %}
+                            <span class="text-muted small">---</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if e.plan_accion %}
+                            <span class="badge badge-info px-2 py-1"><i class="fa fa-tasks"></i> {{ e.plan_accion.codigo }}</span>
+                            {% else %}
+                            <span class="text-muted small">---</span>
+                            {% endif %}
+                        </td>
+                        <td><i class="fa fa-user-circle-o"></i> {{ e.usuario_subio.username|default:"Sistema" }}</td>
+                        <td>{{ e.fecha_subida|date:"Y-m-d H:i" }}</td>
+                        <td>
+                            {% if e.archivo %}
+                            <a href="{{ e.archivo.url }}" target="_blank" class="btn btn-sm btn-outline-primary font-weight-bold"><i class="fa fa-download"></i> Descargar</a>
+                            {% else %}
+                            <span class="text-muted small">Sin archivo</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            <div class="btn-group btn-group-sm" role="group">
+                                <a href="{% url 'Aplicacion:generar_qr' 'evidencia' e.pk %}" class="btn btn-dark" title="Generar QR"><i class="fa fa-qrcode"></i></a>
+                                <a href="javascript:void(0);" class="btn btn-danger" onclick="confirmarEliminacion('{% url 'Aplicacion:evidencias_delete' e.pk %}', '¿Eliminar la evidencia {{ e.nombre }}?')" title="Eliminar"><i class="fa fa-trash"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center text-muted py-4">No hay archivos de evidencia subidos.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    $('#table-evidencias').DataTable({
+        language: { url: 'https://cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json' },
+        pageLength: 10
+    });
+});
+</script>
+{% endblock %}

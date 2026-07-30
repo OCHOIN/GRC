@@ -1,0 +1,83 @@
+{% extends 'PlantillaGeneral.html' %}
+{% load static %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow border-0 rounded-lg">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0 text-white"><i class="fa fa-upload"></i> Subir Archivo de Evidencia</h4>
+                <a href="{% url 'Aplicacion:evidencias_lista' %}" class="btn btn-sm btn-outline-light"><i class="fa fa-arrow-left"></i> Volver</a>
+            </div>
+            <div class="card-body p-4">
+                <form method="post" enctype="multipart/form-data" id="form-evidencia">
+                    {% csrf_token %}
+                    <div class="form-group mb-3">
+                        <label class="font-weight-bold">Nombre o Título de la Evidencia *</label>
+                        <input type="text" name="nombre" class="form-control" placeholder="Ej. Informe de Auditoría Firmado PDF / Fotografía de Inspección" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6 mb-3">
+                            <label class="font-weight-bold">Vincular a Hallazgo (opcional)</label>
+                            <select name="hallazgo" class="form-control">
+                                <option value="">--- Ningún Hallazgo ---</option>
+                                {% for h in hallazgos %}
+                                <option value="{{ h.pk }}">{{ h.codigo }} - {{ h.get_tipo_display }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group col-md-6 mb-3">
+                            <label class="font-weight-bold">Vincular a Plan de Acción (opcional)</label>
+                            <select name="plan_accion" class="form-control">
+                                <option value="">--- Ningún Plan de Acción ---</option>
+                                {% for p in planes %}
+                                <option value="{{ p.pk }}">{{ p.codigo }} - {{ p.descripcion|truncatechars:35 }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="font-weight-bold">Descripción Explicativa</label>
+                        <textarea name="descripcion" class="form-control" rows="3" placeholder="Ingresa notas o comentarios relevantes sobre el archivo"></textarea>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="font-weight-bold">Seleccionar Archivo (PDF, JPG, PNG, DOCX, ZIP) *</label>
+                        <input type="file" name="archivo" class="form-control-file border p-2 rounded" required>
+                    </div>
+
+                    <div class="d-flex justify-content-end">
+                        <a href="{% url 'Aplicacion:evidencias_lista' %}" class="btn btn-secondary mr-2 font-weight-bold">Cancelar</a>
+                        <button type="submit" class="btn btn-primary font-weight-bold"><i class="fa fa-upload"></i> Cargar Evidencia</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    $('#form-evidencia').validate({
+        rules: {
+            nombre: { required: true, minlength: 3 },
+            descripcion: { minlength: 3 },
+            archivo: { required: true },
+            hallazgo: { number: true },
+            plan_accion: { number: true }
+        },
+        messages: {
+            nombre: { required: "Ingresa el nombre de la evidencia", minlength: "Mínimo 3 caracteres" },
+            descripcion: { minlength: "Mínimo 3 caracteres" },
+            archivo: { required: "Selecciona un archivo para subir" }
+        },
+        errorElement: 'span',
+        errorClass: 'text-danger small mt-1 d-block'
+    });
+});
+</script>
+{% endblock %}

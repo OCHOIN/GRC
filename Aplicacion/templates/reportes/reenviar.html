@@ -1,0 +1,50 @@
+{% extends 'PlantillaGeneral.html' %}
+{% load static %}
+
+{% block contenido %}
+<div class="row justify-content-center py-4">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-lg border-0 rounded-lg">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center py-3">
+                <h4 class="mb-0 text-white"><i class="fa fa-paper-plane text-info"></i> Reenviar Reporte: {{ tipo_display }}</h4>
+                <a href="{% url 'Aplicacion:reportes' %}" class="btn btn-sm btn-outline-light"><i class="fa fa-arrow-left"></i> Volver</a>
+            </div>
+            <div class="card-body p-4">
+                <form method="post" action="{% url 'Aplicacion:reenviar_reporte' tipo %}">
+                    {% csrf_token %}
+                    
+                    <div class="alert alert-info border p-3 mb-4">
+                        <i class="fa fa-info-circle"></i> Complete el siguiente formulario para ingresar el correo de destino y enviar el mensaje con el reporte adjunto en formato Excel.
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="font-weight-bold text-dark"><i class="fa fa-envelope text-primary"></i> Correo Electrónico Destinatario *</label>
+                        <input type="email" name="email" value="{{ email }}" class="form-control form-control-lg" placeholder="ejemplo@dominio.com" required>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="font-weight-bold text-dark"><i class="fa fa-tag text-primary"></i> Asunto del Correo</label>
+                        <input type="text" name="asunto" value="{{ asunto }}" class="form-control" required>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="font-weight-bold text-dark"><i class="fa fa-comment text-primary"></i> Mensaje de Notificación *</label>
+                        <textarea name="mensaje" class="form-control" rows="4" required>{{ default_mensaje }}</textarea>
+                    </div>
+
+                    <div class="p-3 bg-light rounded border mb-4">
+                        <p class="mb-0 text-muted small font-weight-bold">
+                            <i class="fa fa-paperclip text-success"></i> Archivo Adjunto Automático: <code>reporte_GRC_{{ tipo }}.xls</code> (Formato Excel)
+                        </p>
+                    </div>
+
+                    <div class="d-flex justify-content-end">
+                        <a href="{% url 'Aplicacion:reportes' %}" class="btn btn-secondary font-weight-bold mr-2"><i class="fa fa-times"></i> Cancelar</a>
+                        <button type="submit" class="btn btn-primary font-weight-bold px-4"><i class="fa fa-paper-plane"></i> Enviar Reporte y Excel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

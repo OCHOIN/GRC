@@ -1,0 +1,149 @@
+{% extends 'PlantillaGeneral.html' %}
+{% load static %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="card shadow border-0 rounded-lg">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0 text-white"><i class="fa fa-exclamation-triangle"></i> {{ accion }} Hallazgo</h4>
+                <a href="{% url 'Aplicacion:hallazgos_lista' %}" class="btn btn-sm btn-outline-light"><i class="fa fa-arrow-left"></i> Volver</a>
+            </div>
+            <div class="card-body p-4">
+                <!-- Bar Hotkeys -->
+                <div class="alert alert-secondary py-2 px-3 mb-3 small d-flex justify-content-between align-items-center">
+                    <div>
+                        <i class="fa fa-keyboard-o"></i> <strong>Atajos Hotkeys.js para Tipificar:</strong>
+                        <span class="badge badge-dark ml-2">Alt + 1</span> No Conformidad |
+                        <span class="badge badge-dark ml-1">Alt + 2</span> Observación |
+                        <span class="badge badge-dark ml-1">Alt + 3</span> Oportunidad de Mejora |
+                        <span class="badge badge-primary ml-1">Alt + S</span> Guardar
+                    </div>
+                </div>
+
+                <form method="post" id="form-hallazgo">
+                    {% csrf_token %}
+                    <div class="form-row">
+                        <div class="form-group col-md-4 mb-3">
+                            <label class="font-weight-bold">Código *</label>
+                            <input type="text" name="codigo" class="form-control" value="{{ obj.codigo|default:'' }}" placeholder="Ej. HAL-AUD01-01" required>
+                        </div>
+                        <div class="form-group col-md-4 mb-3">
+                            <label class="font-weight-bold">Auditoria Asociada *</label>
+                            <select name="auditoria" class="form-control" required>
+                                <option value="">--- Seleccionar Auditoría ---</option>
+                                {% for a in auditorias %}
+                                <option value="{{ a.pk }}" {% if obj.auditoria_id == a.pk %}selected{% endif %}>{{ a.codigo }} - {{ a.titulo|truncatechars:30 }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group col-md-4 mb-3">
+                            <label class="font-weight-bold">Tipo de Hallazgo *</label>
+                            <select name="tipo" id="select-tipo" class="form-control" required>
+                                <option value="no_conformidad" {% if obj.tipo == 'no_conformidad' %}selected{% endif %}>No Conformidad (Alt+1)</option>
+                                <option value="observacion" {% if obj.tipo == 'observacion' %}selected{% endif %}>Observación (Alt+2)</option>
+                                <option value="oportunidad_mejora" {% if obj.tipo == 'oportunidad_mejora' %}selected{% endif %}>Oportunidad de Mejora (Alt+3)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="font-weight-bold">Descripción Detallada del Hallazgo *</label>
+                        <textarea name="descripcion" class="form-control" rows="3" placeholder="Describe la desviación o incumplimiento detectado..." required>{{ obj.descripcion|default:'' }}</textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-3 mb-3">
+                            <label class="font-weight-bold">Impacto (1 - 5) *</label>
+                            <input type="number" name="impacto" id="impacto" class="form-control" min="1" max="5" value="{{ obj.impacto|default:'1' }}" required>
+                            <small class="form-text text-muted">1: Insignificante a 5: Crítico</small>
+                        </div>
+                        <div class="form-group col-md-3 mb-3">
+                            <label class="font-weight-bold">Probabilidad (1 - 5) *</label>
+                            <input type="number" name="probabilidad" id="probabilidad" class="form-control" min="1" max="5" value="{{ obj.probabilidad|default:'1' }}" required>
+                            <small class="form-text text-muted">1: Rara a 5: Muy Alta</small>
+                        </div>
+                        <div class="form-group col-md-6 mb-3">
+                            <label class="font-weight-bold">Requisito / Cláusula Incumplida</label>
+                            <input type="text" name="requisito_incumplido" class="form-control" value="{{ obj.requisito_incumplido|default:'' }}" placeholder="Ej. Cláusula 8.2 ISO 9001:2015">
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="font-weight-bold">Evidencia Objetiva</label>
+                        <textarea name="evidencia_objetiva" class="form-control" rows="2" placeholder="Documentos, registros o entrevistas que evidencian el hallazgo">{{ obj.evidencia_objetiva|default:'' }}</textarea>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="font-weight-bold">Responsable Auditado</label>
+                        <select name="auditado" class="form-control">
+                            <option value="">--- Seleccionar Usuario Auditado ---</option>
+                            {% for u in usuarios %}
+                            <option value="{{ u.pk }}" {% if obj.auditado_id == u.pk %}selected{% endif %}>{{ u.username }} ({% if u.email %}{{ u.email }}{% else %}Sin email{% endif %})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="d-flex justify-content-end">
+                        <a href="{% url 'Aplicacion:hallazgos_lista' %}" class="btn btn-secondary mr-2 font-weight-bold">Cancelar</a>
+                        <button type="submit" id="btn-guardar" class="btn btn-primary font-weight-bold"><i class="fa fa-save"></i> Guardar Hallazgo</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    $('#form-hallazgo').validate({
+        rules: {
+            codigo: { required: true },
+            auditoria: { required: true },
+            tipo: { required: true },
+            descripcion: { required: true, minlength: 5 },
+            impacto: { required: true, min: 1, max: 5 },
+            probabilidad: { required: true, min: 1, max: 5 },
+            requisito_incumplido: { minlength: 2 },
+            evidencia_objetiva: { minlength: 2 },
+            auditado: { number: true }
+        },
+        messages: {
+            codigo: { required: "El código es obligatorio" },
+            auditoria: { required: "Selecciona la auditoría asociada" },
+            tipo: { required: "Selecciona el tipo de hallazgo" },
+            descripcion: { required: "La descripción es obligatoria", minlength: "Mínimo 5 caracteres" },
+            impacto: { required: "El impacto es obligatorio", min: "Valor mínimo 1", max: "Valor máximo 5" },
+            probabilidad: { required: "La probabilidad es obligatoria", min: "Valor mínimo 1", max: "Valor máximo 5" },
+            requisito_incumplido: { minlength: "Mínimo 2 caracteres" },
+            evidencia_objetiva: { minlength: "Mínimo 2 caracteres" },
+            auditado: { number: "Selecciona un usuario válido" }
+        },
+        errorElement: 'span',
+        errorClass: 'text-danger small mt-1 d-block'
+    });
+
+    // Hotkeys.js Integration
+    if (typeof hotkeys !== 'undefined') {
+        hotkeys('alt+1', function(e) {
+            e.preventDefault();
+            $('#select-tipo').val('no_conformidad');
+        });
+        hotkeys('alt+2', function(e) {
+            e.preventDefault();
+            $('#select-tipo').val('observacion');
+        });
+        hotkeys('alt+3', function(e) {
+            e.preventDefault();
+            $('#select-tipo').val('oportunidad_mejora');
+        });
+        hotkeys('alt+s', function(e) {
+            e.preventDefault();
+            $('#form-hallazgo').submit();
+        });
+    }
+});
+</script>
+{% endblock %}
