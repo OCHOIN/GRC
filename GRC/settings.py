@@ -65,6 +65,9 @@ WSGI_APPLICATION = 'GRC.wsgi.application'
 # BASE DE DATOS
 # ==========================
 
+import os
+import dj_database_url
+
 DATABASES = {
     "default": dj_database_url.config(
         default=os.getenv(
@@ -76,6 +79,9 @@ DATABASES = {
     )
 }
 
+# Forzar el esquema PostgreSQL utilizado por Django
+DATABASES["default"].setdefault("OPTIONS", {})
+DATABASES["default"]["OPTIONS"]["options"] = "-c search_path=public"
 
 AUTH_PASSWORD_VALIDATORS = [
     {

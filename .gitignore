@@ -2,3 +2,6 @@ staticfiles/
 __pycache__/
 *.pyc
 .env
+*.dump
+__pycache__/
+*.pyc
