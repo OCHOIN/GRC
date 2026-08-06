@@ -119,6 +119,46 @@ def descargar_app(request, plataforma):
     return respuesta
 
 
+def descargar_chrome(request):
+    """Genera un acceso directo que abre GRC Audit en su propia ventana desde Chrome."""
+    tipo = request.GET.get('tipo', 'linux')
+    url = request.build_absolute_uri('/').rstrip('/')
+    if tipo == 'windows':
+        nombre = 'GRC-Audit-Chrome.url'
+        contenido = '[InternetShortcut]\r\nURL=%s/\r\n' % url
+        content_type = 'application/octet-stream'
+    elif tipo == 'mac':
+        nombre = 'GRC-Audit-Chrome.webloc'
+        contenido = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" '
+            '"http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n'
+            '<plist version="1.0"><dict>\n'
+            '<key>URL</key><string>%s/</string>\n'
+            '</dict></plist>\n' % url
+        )
+        content_type = 'application/xml'
+    else:
+        nombre = 'GRC-Audit-Chrome.desktop'
+        contenido = (
+            '[Desktop Entry]\n'
+            'Type=Application\n'
+            'Name=GRC Audit\n'
+            'GenericName=Plataforma GRC\n'
+            'Comment=Plataforma de Auditoria y Cumplimiento Normativo\n'
+            "Exec=sh -c \"google-chrome --app='%s/' 2>/dev/null || "
+            "chromium --app='%s/' 2>/dev/null || xdg-open '%s/'\"\n"
+            'Icon=grc-audit\n'
+            'Terminal=false\n'
+            'StartupNotify=true\n'
+            'Categories=Office;Finance;ProjectManagement;\n' % (url, url, url)
+        )
+        content_type = 'application/x-desktop'
+    respuesta = HttpResponse(contenido, content_type=content_type)
+    respuesta['Content-Disposition'] = 'attachment; filename="%s"' % nombre
+    return respuesta
+
+
 def pwa_manifest(request):
     manifest = {
         "name": "GRC Audit - Plataforma de Auditoría y Cumplimiento",

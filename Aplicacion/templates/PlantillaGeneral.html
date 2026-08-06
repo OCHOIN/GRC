@@ -265,28 +265,50 @@
             });
         }
 
+        function plataformaUsuario() {
+            var ua = navigator.userAgent;
+            if (/Windows/i.test(ua)) return 'windows';
+            if (/Macintosh|Mac OS X/i.test(ua)) return 'mac';
+            if (/Android/i.test(ua)) return 'android';
+            if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+            return 'linux';
+        }
+
         function instalarPwa() {
             if (deferredPrompt) {
                 deferredPrompt.prompt();
                 deferredPrompt.userChoice.then(function() {
                     deferredPrompt = null;
                 });
-            } else {
-                var movil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-                var pasos = movil
-                    ? 'Abre el men\u00fa <strong>\u22ef</strong> de Chrome y pulsa ' +
-                      '<strong>"A\u00f1adir a pantalla de inicio"</strong> o <strong>"Instalar aplicaci\u00f3n"</strong>.'
-                    : 'Abre el men\u00fa <strong>\u22ef</strong> (arriba a la derecha de Chrome) y elige ' +
-                      '<strong>"Instalar aplicaci\u00f3n"</strong> o ' +
-                      '<strong>"M\u00e1s herramientas" \u2192 "Crear acceso directo..."</strong>.';
+                return;
+            }
+            var plataforma = plataformaUsuario();
+            if (plataforma === 'android' || plataforma === 'ios') {
+                var movil = 'Abre el men\u00fa <strong>\u22ef</strong> de Chrome y pulsa ' +
+                           '<strong>"A\u00f1adir a pantalla de inicio"</strong> o <strong>"Instalar aplicaci\u00f3n"</strong>.';
                 Swal.fire({
                     title: 'Instalar desde Chrome',
-                    html: '<p class="text-center">' + pasos + '</p>',
+                    html: '<p class="text-center">' + movil + '</p>',
                     icon: 'info',
                     confirmButtonText: 'Entendido',
                     confirmButtonColor: '#182a4e'
                 });
+                return;
             }
+            var a = document.createElement('a');
+            a.href = '{% url 'Aplicacion:descargar_chrome' %}?tipo=' + plataforma;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            Swal.fire({
+                title: 'Descarga iniciada',
+                html: 'Se ha descargado el acceso directo de <strong>GRC Audit</strong>.<br>' +
+                      'Gu\u00e1rdalo y \u00e1brelo: lanzar\u00e1 la aplicaci\u00f3n en su propia ventana, ' +
+                      'sin pesta\u00f1as del navegador.',
+                icon: 'success',
+                confirmButtonText: 'Entendido',
+                confirmButtonColor: '#182a4e'
+            });
         }
 
         function mostrarOpcionesDescarga() {

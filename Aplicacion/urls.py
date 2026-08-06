@@ -11,6 +11,7 @@ urlpatterns = [
     path('logout/', views.custom_logout, name='logout'),
 
     # Descargas & PWA
+    path('descargar/chrome/', views.descargar_chrome, name='descargar_chrome'),
     path('descargar/<str:plataforma>/', views.descargar_app, name='descargar_app'),
     path('manifest.json', views.pwa_manifest, name='pwa_manifest'),
     path('sw.js', views.service_worker, name='service_worker'),
