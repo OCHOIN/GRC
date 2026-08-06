@@ -13,3 +13,6 @@ __pycache__/
 __pycache__/
 *.pyc
 *.dump
+
+# Clave de firma de los instaladores (no subir)
+instaladores/release.keystore

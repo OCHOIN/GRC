@@ -37,7 +37,7 @@
     <style>
         .btn-descargar{
             position: fixed;
-            right: 20px;
+            left: 20px;
             bottom: 20px;
             z-index: 1030;
             background: linear-gradient(135deg,#182a4e,#226c82);
@@ -55,8 +55,11 @@
             transform: translateY(-2px);
             box-shadow: 0 6px 20px rgba(0,0,0,.45);
         }
+        .swal-descarga a, .swal-descarga button{
+            margin-bottom: .5rem;
+        }
         @media (max-width: 575px){
-            .btn-descargar{ right: 12px; bottom: 12px; padding: 10px 16px; font-size: .85rem; }
+            .btn-descargar{ left: 12px; bottom: 12px; padding: 10px 16px; font-size: .85rem; }
         }
     </style>
 	<script src="{% static 'js/vendor/modernizr-2.8.3.min.js' %}"></script>
@@ -156,68 +159,10 @@
 		</header>
 		<!--Header Area End-->
 
-		<!-- Descargar Aplicacion Modal -->
-		<button type="button" class="btn btn-descargar" data-toggle="modal" data-target="#modalDescargar" title="Descargar la aplicación GRC Audit">
+		<!-- Boton flotante de descarga (inferior izquierdo) -->
+		<button type="button" class="btn btn-descargar" id="btnDescargar" title="Descargar la aplicación GRC Audit">
 		    <i class="fa fa-download"></i> Descargar
 		</button>
-
-		<div class="modal fade" id="modalDescargar" tabindex="-1" role="dialog" aria-labelledby="modalDescargarLabel" aria-hidden="true">
-		    <div class="modal-dialog modal-dialog-centered" role="document">
-		        <div class="modal-content">
-		            <div class="modal-header" style="background: linear-gradient(135deg,#182a4e,#226c82); color:#fff; border: none;">
-		                <h5 class="modal-title" id="modalDescargarLabel"><i class="fa fa-download"></i> Descargar Aplicación GRC</h5>
-		                <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar" style="color:#fff; opacity:1;">
-		                    <span aria-hidden="true">&times;</span>
-		                </button>
-		            </div>
-		            <div class="modal-body">
-		                <p class="text-center mb-3">Elige la versión para tu dispositivo. <strong>Puedes seguir usando la aplicación mientras se descarga.</strong></p>
-
-		                <div id="grc-descarga-android" class="grc-descarga-opcion d-none">
-		                    <div class="text-center mb-3">
-		                        <i class="fa fa-android" style="font-size:3.5rem; color:#3ddc84;"></i>
-		                        <h6 class="mt-2 mb-1">Tu dispositivo es compatible con Android</h6>
-		                        <small class="text-muted">Sistema operativo detectado: Android</small>
-		                    </div>
-		                    <a href="{% url 'Aplicacion:descargar_app' 'android' %}" class="btn btn-success btn-lg btn-block descargar-btn">
-		                        <i class="fa fa-download"></i> Descargar para Android (.apk)
-		                    </a>
-		                </div>
-
-		                <div id="grc-descarga-desktop" class="grc-descarga-opcion d-none">
-		                    <div class="text-center mb-3">
-		                        <i class="fa fa-desktop" style="font-size:3.5rem; color:#182a4e;"></i>
-		                        <h6 class="mt-2 mb-1">Descarga para tu PC</h6>
-		                        <small class="text-muted" id="grc-so-detectado">Sistema operativo detectado</small>
-		                    </div>
-		                    <a href="{% url 'Aplicacion:descargar_app' 'windows' %}" class="btn btn-primary btn-lg btn-block mb-2 descargar-btn">
-		                        <i class="fa fa-windows"></i> Windows (.exe)
-		                    </a>
-		                    <a href="{% url 'Aplicacion:descargar_app' 'linux' %}" class="btn btn-info btn-lg btn-block descargar-btn">
-		                        <i class="fa fa-linux"></i> Fedora / Linux (.rpm)
-		                    </a>
-		                </div>
-
-		                <hr>
-
-		                <div class="text-center">
-		                    <h6><i class="fa fa-chrome"></i> ¿Desde Chrome?</h6>
-		                    <p class="text-muted">Instala la aplicación web para tenerla siempre accesible desde tu escritorio o pantalla de inicio.</p>
-		                    <button type="button" id="btnInstalarPwa" class="btn btn-outline-dark btn-lg btn-block d-none">
-		                        <i class="fa fa-plus-square"></i> Instalar aplicación (Chrome)
-		                    </button>
-		                    <div id="pwa-no-disp" class="d-none">
-		                        <a href="{% url 'Aplicacion:pwa_manifest' %}" class="btn btn-outline-secondary btn-block">
-		                            <i class="fa fa-info-circle"></i> Ver opciones de instalación
-		                        </a>
-		                        <small class="text-muted d-block mt-1">Usa el menú <strong>⋮</strong> de Chrome → <em>"Instalar aplicación"</em> o <em>"Agregar a pantalla de inicio"</em>.</small>
-		                    </div>
-		                </div>
-		            </div>
-		        </div>
-		    </div>
-		</div>
-		<!-- Fin Descargar Aplicacion Modal -->
 
 
 		<!-- Main Content Area Container -->
@@ -303,58 +248,16 @@
     {% block extra_js %}{% endblock %}
     <script>
     (function() {
-        var isAndroid = /Android/i.test(navigator.userAgent);
-        var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-        var isMobile = isAndroid || isIOS || /Mobile|Windows Phone|BlackBerry/i.test(navigator.userAgent);
-
-        var soDetectado = document.getElementById('grc-so-detectado');
-        if (soDetectado) {
-            var so = 'Computadora';
-            if (isAndroid) so = 'Android';
-            else if (isIOS) so = 'iOS';
-            else if (/Windows/i.test(navigator.userAgent)) so = 'Windows';
-            else if (/Linux|Fedora|Ubuntu/i.test(navigator.userAgent)) so = 'Fedora / Linux';
-            else if (/Mac/i.test(navigator.userAgent)) so = 'macOS';
-            soDetectado.textContent = 'Sistema operativo detectado: ' + so;
-        }
-
-        var opcionAndroid = document.getElementById('grc-descarga-android');
-        var opcionDesktop = document.getElementById('grc-descarga-desktop');
-        if (isAndroid) {
-            opcionAndroid.classList.remove('d-none');
-        } else {
-            opcionDesktop.classList.remove('d-none');
-        }
-
         var deferredPrompt = null;
+
         window.addEventListener('beforeinstallprompt', function(e) {
             e.preventDefault();
             deferredPrompt = e;
-            var btn = document.getElementById('btnInstalarPwa');
-            if (btn) btn.classList.remove('d-none');
         });
-
-        var btnPwa = document.getElementById('btnInstalarPwa');
-        if (btnPwa) {
-            btnPwa.addEventListener('click', function() {
-                if (deferredPrompt) {
-                    deferredPrompt.prompt();
-                    deferredPrompt.userChoice.then(function(choice) {
-                        deferredPrompt = null;
-                        btnPwa.classList.add('d-none');
-                    });
-                }
-            });
-        }
 
         window.addEventListener('appinstalled', function() {
-            var btn = document.getElementById('btnInstalarPwa');
-            if (btn) btn.classList.add('d-none');
+            deferredPrompt = null;
         });
-
-        if (!('beforeinstallprompt' in window)) {
-            document.getElementById('pwa-no-disp').classList.remove('d-none');
-        }
 
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', function() {
@@ -362,9 +265,71 @@
             });
         }
 
-        $('.descargar-btn').on('click', function() {
-            $('#modalDescargar').modal('hide');
-        });
+        function instalarPwa() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(function() {
+                    deferredPrompt = null;
+                });
+            }
+        }
+
+        function mostrarOpcionesDescarga() {
+            var chromeBtn = '';
+            if (deferredPrompt) {
+                chromeBtn = '<button type="button" id="swal-instalar-chrome" class="btn btn-outline-dark btn-lg btn-block mb-2">' +
+                            '<i class="fa fa-chrome"></i> Instalar aplicación (Chrome)</button>';
+            }
+            var html =
+                '<p class="text-center mb-3">Elige la versión para tu dispositivo. ' +
+                '<strong>Puedes seguir usando la aplicación mientras se descarga.</strong></p>' +
+                '<div class="text-center">' +
+                '  <a href="{% url 'Aplicacion:descargar_app' 'android' %}" class="btn btn-success btn-lg btn-block mb-2">' +
+                '    <i class="fa fa-android"></i> Android (.apk)</a>' +
+                '  <a href="{% url 'Aplicacion:descargar_app' 'windows' %}" class="btn btn-primary btn-lg btn-block mb-2">' +
+                '    <i class="fa fa-windows"></i> Windows (.exe)</a>' +
+                '  <a href="{% url 'Aplicacion:descargar_app' 'linux' %}" class="btn btn-info btn-lg btn-block mb-2">' +
+                '    <i class="fa fa-linux"></i> Fedora / Linux (.rpm)</a>' +
+                chromeBtn +
+                '</div>' +
+                '<p class="text-muted text-center small mt-2 mb-0">Desde Chrome también puedes instalar la app ' +
+                'con el menú <strong>⋮</strong> → <em>"Instalar aplicación"</em>.</p>';
+            Swal.fire({
+                title: 'Descargar aplicación GRC',
+                html: html,
+                icon: 'info',
+                showConfirmButton: true,
+                confirmButtonText: 'Cerrar',
+                confirmButtonColor: '#182a4e',
+                focusConfirm: false,
+                customClass: { popup: 'swal-descarga' }
+            }).then(function() {
+                var btnChrome = document.getElementById('swal-instalar-chrome');
+                if (btnChrome) btnChrome.addEventListener('click', instalarPwa);
+            });
+        }
+
+        var btnDescargar = document.getElementById('btnDescargar');
+        if (btnDescargar) {
+            btnDescargar.addEventListener('click', function() {
+                Swal.fire({
+                    title: 'Bienvenido a GRC Audit',
+                    html: '<p class="mb-0">Te presentamos la Plataforma de Auditoría y Cumplimiento Normativo. ' +
+                          '¿Te gustaría descargar la aplicación para tenerla siempre a la mano en tu dispositivo?</p>',
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonText: '<i class="fa fa-download"></i> Sí, descargar',
+                    cancelButtonText: 'No, gracias',
+                    confirmButtonColor: '#182a4e',
+                    cancelButtonColor: '#6c757d',
+                    reverseButtons: true
+                }).then(function(result) {
+                    if (result.isConfirmed) {
+                        mostrarOpcionesDescarga();
+                    }
+                });
+            });
+        }
     })();
     </script>
 </body>

@@ -1,16 +1,29 @@
 CARPETA DE DESCARGAS DE LA APLICACION GRC AUDIT
 ================================================
 
-Aqui se sirven los instaladores para las distintas plataformas.
-Los archivos actuales son SOLO PLACEHOLDERS para que el boton
-"Descargar" funcione de inmediato.
+Instaladores reales generados (ya no son placeholders):
 
-Reemplaza cada archivo por el instalador real de tu aplicacion,
-manteniendo el MISMO nombre de archivo:
+  - GRC-Audit-Android.apk   -> App Android (WebView de la plataforma), firmada
+  - GRC-Audit-Windows.exe   -> Lanzador Windows (abre la app en una ventana)
+  - GRC-Audit-Fedora.rpm    -> Paquete Fedora/Linux (lanzador .desktop)
 
-  - GRC-Audit-Android.apk   -> App para celulares Android
-  - GRC-Audit-Windows.exe   -> Instalador para Windows
-  - GRC-Audit-Fedora.rpm    -> Paquete para Fedora (Linux)
+Los tres abren la Plataforma GRC en:
+  https://grc-m4z2.onrender.com/
+
+Para volver a generar los instaladores (por ejemplo, si cambia la URL):
+
+  cd instaladores
+  python3 build_installers.py --url https://grc-m4z2.onrender.com/
+
+Requisitos del equipo que compila:
+  - Android SDK (build-tools 34.0.0, platform android-34) en /tmp/opencode/android-sdk
+  - JDK 17 en /tmp/opencode/jdk17
+  - zig en /tmp/opencode/zig/zig
+  (configurables con ANDROID_SDK, JDK_HOME y ZIG_BIN)
+
+Clave de firma (APK): instaladores/release.keystore (contraseña: grcaudit123).
+No se sube al repositorio; si la pierdes, desinstala la app antes de instalar
+una nueva versión firmada con otra clave.
 
 Rutas de descarga:
   /descargar/android/
