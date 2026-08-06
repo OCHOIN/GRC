@@ -10,6 +10,11 @@ urlpatterns = [
     path('register/', views.register, name='register'),
     path('logout/', views.custom_logout, name='logout'),
 
+    # Descargas & PWA
+    path('descargar/<str:plataforma>/', views.descargar_app, name='descargar_app'),
+    path('manifest.json', views.pwa_manifest, name='pwa_manifest'),
+    path('sw.js', views.service_worker, name='service_worker'),
+
     # Dashboard
     path('dashboard/', views.dashboard, name='dashboard'),
 

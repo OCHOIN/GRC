@@ -1,0 +1,18 @@
+CARPETA DE DESCARGAS DE LA APLICACION GRC AUDIT
+================================================
+
+Aqui se sirven los instaladores para las distintas plataformas.
+Los archivos actuales son SOLO PLACEHOLDERS para que el boton
+"Descargar" funcione de inmediato.
+
+Reemplaza cada archivo por el instalador real de tu aplicacion,
+manteniendo el MISMO nombre de archivo:
+
+  - GRC-Audit-Android.apk   -> App para celulares Android
+  - GRC-Audit-Windows.exe   -> Instalador para Windows
+  - GRC-Audit-Fedora.rpm    -> Paquete para Fedora (Linux)
+
+Rutas de descarga:
+  /descargar/android/
+  /descargar/windows/
+  /descargar/linux/

@@ -16,7 +16,7 @@ from django.contrib.auth import logout
 from django.contrib.auth.views import LoginView
 from django.contrib.auth.models import User, Group
 from django.contrib import messages
-from django.http import JsonResponse, HttpResponse
+from django.http import JsonResponse, HttpResponse, FileResponse
 from django.db.models import Count, Q, Avg
 from django.conf import settings
 
@@ -91,6 +91,86 @@ def index(request):
             return redirect('Aplicacion:dashboard')
         return redirect('Aplicacion:auditorias_lista')
     return render(request, 'index.html')
+
+
+# ─── Descargas & PWA ─────────────────────────────────────
+PLATAFORMAS_DESCARGAS = {
+    'android': ('GRC-Audit-Android.apk', 'application/vnd.android.package-archive'),
+    'windows': ('GRC-Audit-Windows.exe', 'application/octet-stream'),
+    'linux':   ('GRC-Audit-Fedora.rpm', 'application/x-rpm'),
+}
+
+
+def descargar_app(request, plataforma):
+    """Sirve el instalador de la plataforma elegida sin interrumpir la sesion."""
+    datos = PLATAFORMAS_DESCARGAS.get(plataforma)
+    if not datos:
+        return HttpResponse('Plataforma no soportada.', status=404)
+    nombre, content_type = datos
+    ruta = os.path.join(settings.MEDIA_ROOT, 'descargas', nombre)
+    if not os.path.exists(ruta):
+        return HttpResponse('El instalador aún no está disponible.', status=404)
+    respuesta = FileResponse(
+        open(ruta, 'rb'),
+        content_type=content_type,
+        as_attachment=True,
+        filename=nombre,
+    )
+    return respuesta
+
+
+def pwa_manifest(request):
+    manifest = {
+        "name": "GRC Audit - Plataforma de Auditoría y Cumplimiento",
+        "short_name": "GRC Audit",
+        "description": "Gestión de auditorías, riesgos, hallazgos y planes de acción.",
+        "start_url": "/",
+        "scope": "/",
+        "display": "standalone",
+        "background_color": "#182a4e",
+        "theme_color": "#182a4e",
+        "orientation": "portrait-primary",
+        "lang": "es",
+        "icons": [
+            {"src": "/static/img/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+            {"src": "/static/img/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
+        ],
+    }
+    return JsonResponse(manifest)
+
+
+def service_worker(request):
+    contenido = """const CACHE = 'grc-audit-v1';
+const URLS = ['/', '/static/style.css'];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(URLS)));
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  event.respondWith(
+    fetch(event.request)
+      .then((resp) => {
+        const copy = resp.clone();
+        caches.open(CACHE).then((cache) => cache.put(event.request, copy));
+        return resp;
+      })
+      .catch(() => caches.match(event.request))
+  );
+});
+"""
+    return HttpResponse(contenido, content_type='application/javascript; charset=utf-8')
 
 def enviar_notificacion(asunto, mensaje, destinatarios):
     destinatarios = [correo for correo in destinatarios if correo]

@@ -32,6 +32,67 @@
     </div>
 </div>
 
+<!-- Descargar App Area -->
+<div class="descargar-area pt-60 pb-60">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-12">
+                <div class="section-title text-center mb-40">
+                    <h4><i class="fa fa-download"></i> Descargar</h4>
+                    <h2>Lleva la plataforma GRC contigo</h2>
+                    <p>Descarga la aplicación para Android, Windows o Fedora y sigue utilizando la plataforma mientras se descarga. También puedes instalarla desde Chrome.</p>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-md-4 mb-3">
+                <div class="card text-center shadow-sm h-100">
+                    <div class="card-body">
+                        <i class="fa fa-android" style="font-size:3rem; color:#3ddc84;"></i>
+                        <h5 class="card-title mt-3">Android</h5>
+                        <p class="card-text">Para celulares y tablets con sistema operativo Android.</p>
+                        <a href="{% url 'Aplicacion:descargar_app' 'android' %}" class="btn btn-success btn-block descargar-btn">
+                            <i class="fa fa-download"></i> Descargar (.apk)
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card text-center shadow-sm h-100">
+                    <div class="card-body">
+                        <i class="fa fa-windows" style="font-size:3rem; color:#0078d4;"></i>
+                        <h5 class="card-title mt-3">Windows</h5>
+                        <p class="card-text">Instalador para computadoras con sistema operativo Windows.</p>
+                        <a href="{% url 'Aplicacion:descargar_app' 'windows' %}" class="btn btn-primary btn-block descargar-btn">
+                            <i class="fa fa-download"></i> Descargar (.exe)
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card text-center shadow-sm h-100">
+                    <div class="card-body">
+                        <i class="fa fa-linux" style="font-size:3rem; color:#cbb58b;"></i>
+                        <h5 class="card-title mt-3">Fedora / Linux</h5>
+                        <p class="card-text">Paquete para distribuciones Linux basadas en RPM como Fedora.</p>
+                        <a href="{% url 'Aplicacion:descargar_app' 'linux' %}" class="btn btn-info btn-block descargar-btn">
+                            <i class="fa fa-download"></i> Descargar (.rpm)
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-center mt-3">
+            <div class="col-md-8">
+                <div class="alert alert-info text-center mb-0">
+                    <i class="fa fa-chrome"></i> <strong>¿Desde Chrome?</strong> Puedes instalar la aplicación directamente desde el navegador usando el menú <strong>⋮</strong> → <em>Instalar aplicación</em>.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Fin Descargar App Area -->
+
 <!-- Feature Area -->
 <div class="feature-area pt-95 pb-90">
     <div class="container">
