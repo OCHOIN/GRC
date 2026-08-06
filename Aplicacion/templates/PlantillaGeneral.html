@@ -275,13 +275,6 @@
         }
 
         function instalarPwa() {
-            if (deferredPrompt) {
-                deferredPrompt.prompt();
-                deferredPrompt.userChoice.then(function() {
-                    deferredPrompt = null;
-                });
-                return;
-            }
             var plataforma = plataformaUsuario();
             if (plataforma === 'android' || plataforma === 'ios') {
                 var movil = 'Abre el men\u00fa <strong>\u22ef</strong> de Chrome y pulsa ' +
@@ -300,11 +293,15 @@
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
+            var linuxNota = (plataforma === 'linux')
+                ? 'Si Fedora no lo abre, clic derecho sobre el archivo \u2192 <strong>Propiedades</strong> ' +
+                  '\u2192 <strong>Permisos</strong> \u2192 <em>"Permitir la ejecuci\u00f3n"</em>.'
+                : 'Gu\u00e1rdalo y \u00e1brelo para lanzar la aplicaci\u00f3n.';
             Swal.fire({
                 title: 'Descarga iniciada',
                 html: 'Se ha descargado el acceso directo de <strong>GRC Audit</strong>.<br>' +
-                      'Gu\u00e1rdalo y \u00e1brelo: lanzar\u00e1 la aplicaci\u00f3n en su propia ventana, ' +
-                      'sin pesta\u00f1as del navegador.',
+                      'Al abrirlo se lanza la aplicaci\u00f3n en su propia ventana, sin pesta\u00f1as.<br><br>' +
+                      linuxNota,
                 icon: 'success',
                 confirmButtonText: 'Entendido',
                 confirmButtonColor: '#182a4e'
@@ -336,10 +333,11 @@
                 confirmButtonText: 'Cerrar',
                 confirmButtonColor: '#182a4e',
                 focusConfirm: false,
-                customClass: { popup: 'swal-descarga' }
-            }).then(function() {
-                var btnChrome = document.getElementById('swal-instalar-chrome');
-                if (btnChrome) btnChrome.addEventListener('click', instalarPwa);
+                customClass: { popup: 'swal-descarga' },
+                didOpen: function() {
+                    var btnChrome = document.getElementById('swal-instalar-chrome');
+                    if (btnChrome) btnChrome.addEventListener('click', instalarPwa);
+                }
             });
         }
 
