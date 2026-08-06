@@ -271,15 +271,27 @@
                 deferredPrompt.userChoice.then(function() {
                     deferredPrompt = null;
                 });
+            } else {
+                var movil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+                var pasos = movil
+                    ? 'Abre el men\u00fa <strong>\u22ef</strong> de Chrome y pulsa ' +
+                      '<strong>"A\u00f1adir a pantalla de inicio"</strong> o <strong>"Instalar aplicaci\u00f3n"</strong>.'
+                    : 'Abre el men\u00fa <strong>\u22ef</strong> (arriba a la derecha de Chrome) y elige ' +
+                      '<strong>"Instalar aplicaci\u00f3n"</strong> o ' +
+                      '<strong>"M\u00e1s herramientas" \u2192 "Crear acceso directo..."</strong>.';
+                Swal.fire({
+                    title: 'Instalar desde Chrome',
+                    html: '<p class="text-center">' + pasos + '</p>',
+                    icon: 'info',
+                    confirmButtonText: 'Entendido',
+                    confirmButtonColor: '#182a4e'
+                });
             }
         }
 
         function mostrarOpcionesDescarga() {
-            var chromeBtn = '';
-            if (deferredPrompt) {
-                chromeBtn = '<button type="button" id="swal-instalar-chrome" class="btn btn-outline-dark btn-lg btn-block mb-2">' +
-                            '<i class="fa fa-chrome"></i> Instalar aplicación (Chrome)</button>';
-            }
+            var chromeBtn = '<button type="button" id="swal-instalar-chrome" class="btn btn-outline-dark btn-lg btn-block mb-2">' +
+                            '<i class="fa fa-chrome"></i> Instalar desde Chrome</button>';
             var html =
                 '<p class="text-center mb-3">Elige la versión para tu dispositivo. ' +
                 '<strong>Puedes seguir usando la aplicación mientras se descarga.</strong></p>' +
@@ -292,8 +304,8 @@
                 '    <i class="fa fa-linux"></i> Fedora / Linux (.rpm)</a>' +
                 chromeBtn +
                 '</div>' +
-                '<p class="text-muted text-center small mt-2 mb-0">Desde Chrome también puedes instalar la app ' +
-                'con el menú <strong>⋮</strong> → <em>"Instalar aplicación"</em>.</p>';
+                '<p class="text-muted text-center small mt-2 mb-0">Los instaladores abren la plataforma en una ventana ' +
+                'independiente de la aplicaci\u00f3n (no en una pesta\u00f1a del navegador).</p>';
             Swal.fire({
                 title: 'Descargar aplicación GRC',
                 html: html,

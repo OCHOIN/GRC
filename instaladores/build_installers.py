@@ -183,7 +183,7 @@ RPMSENSE_EQUAL = 0x8
 TYPE_ALIGN = {INT16: 2, INT32: 4, INT64: 8}
 
 NAME = 'grc-audit'
-VERSION = '1.0'
+VERSION = '2.0'
 RELEASE = '1.fc43'
 PLATFORM = 'noarch-redhat-linux-gnu'
 ARCH = 'noarch'
@@ -243,20 +243,21 @@ def cpin(v):
 
 def make_launcher_script(url):
     return """#!/bin/sh
-# Lanzador de la Plataforma GRC Audit (abre en ventana de aplicacion)
+# Lanzador de la Plataforma GRC Audit
+# Abre la app en una ventana de aplicacion independiente (sin pestanas ni barra de direcciones)
 GRC_URL="%s"
-for b in google-chrome google-chrome-stable chromium chromium-browser microsoft-edge; do
+for b in google-chrome google-chrome-stable chromium chromium-browser microsoft-edge microsoft-edge-stable; do
     if command -v "$b" >/dev/null 2>&1; then
-        nohup "$b" --app="$GRC_URL" >/dev/null 2>&1 &
+        nohup "$b" --app="$GRC_URL" --window-size=1366,800 >/dev/null 2>&1 &
         exit 0
     fi
 done
-if command -v firefox >/dev/null 2>&1; then
-    nohup firefox "$GRC_URL" >/dev/null 2>&1 &
+if command -v xdg-open >/dev/null 2>&1; then
+    nohup xdg-open "$GRC_URL" >/dev/null 2>&1 &
     exit 0
 fi
-nohup xdg-open "$GRC_URL" >/dev/null 2>&1 &
-exit 0
+echo "No se encontro un navegador compatible."
+exit 1
 """ % url
 
 
@@ -264,7 +265,7 @@ def build_rpm(url):
     launcher = make_launcher_script(url)
     desktop = """[Desktop Entry]
 Type=Application
-Version=1.0
+Version=2.0
 Name=GRC Audit
 GenericName=Plataforma GRC
 Comment=Plataforma de Auditoria y Cumplimiento Normativo
