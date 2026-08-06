@@ -265,44 +265,24 @@
             });
         }
 
-        function plataformaUsuario() {
-            var ua = navigator.userAgent;
-            if (/Windows/i.test(ua)) return 'windows';
-            if (/Macintosh|Mac OS X/i.test(ua)) return 'mac';
-            if (/Android/i.test(ua)) return 'android';
-            if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
-            return 'linux';
-        }
-
         function instalarPwa() {
-            var plataforma = plataformaUsuario();
-            if (plataforma === 'android' || plataforma === 'ios') {
-                var movil = 'Abre el men\u00fa <strong>\u22ef</strong> de Chrome y pulsa ' +
-                           '<strong>"A\u00f1adir a pantalla de inicio"</strong> o <strong>"Instalar aplicaci\u00f3n"</strong>.';
-                Swal.fire({
-                    title: 'Instalar desde Chrome',
-                    html: '<p class="text-center">' + movil + '</p>',
-                    icon: 'info',
-                    confirmButtonText: 'Entendido',
-                    confirmButtonColor: '#182a4e'
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(function() {
+                    deferredPrompt = null;
                 });
                 return;
             }
-            var a = document.createElement('a');
-            a.href = '{% url 'Aplicacion:descargar_chrome' %}?tipo=' + plataforma;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            var linuxNota = (plataforma === 'linux')
-                ? 'Si Fedora no lo abre, clic derecho sobre el archivo \u2192 <strong>Propiedades</strong> ' +
-                  '\u2192 <strong>Permisos</strong> \u2192 <em>"Permitir la ejecuci\u00f3n"</em>.'
-                : 'Gu\u00e1rdalo y \u00e1brelo para lanzar la aplicaci\u00f3n.';
+            var movil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            var mensaje = movil
+                ? 'Abre el men\u00fa <strong>\u22ef</strong> de Chrome y pulsa ' +
+                  '<strong>"A\u00f1adir a pantalla de inicio"</strong>.'
+                : 'Chrome no ofrece la instalaci\u00f3n en este dispositivo. ' +
+                  'Verifica que accedes al sitio por <strong>HTTPS</strong>.';
             Swal.fire({
-                title: 'Descarga iniciada',
-                html: 'Se ha descargado el acceso directo de <strong>GRC Audit</strong>.<br>' +
-                      'Al abrirlo se lanza la aplicaci\u00f3n en su propia ventana, sin pesta\u00f1as.<br><br>' +
-                      linuxNota,
-                icon: 'success',
+                title: 'Instalar desde Chrome',
+                html: '<p class="text-center">' + mensaje + '</p>',
+                icon: 'info',
                 confirmButtonText: 'Entendido',
                 confirmButtonColor: '#182a4e'
             });
